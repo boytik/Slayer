@@ -85,11 +85,13 @@ enum RiskTier: String, Comparable {
 struct VaultDashboardSnapshot {
     let epochID: UUID
     let incomeBounty: Decimal
+    let totalIncome: Decimal       // Sum of income flows (bonuses, gifts, refunds)
     let originDate: Date
     let horizonDate: Date
     let currencyRune: String
     let totalSpent: Decimal
     let remainingBalance: Decimal
+    let todaySpent: Decimal        // 2.4 From DailyTally or calculated
     let diagnosticDay: Int?        // 1-7 or nil if past diagnostic
     let isDiagnosticMode: Bool
     let forecast: EpochForecast
@@ -152,6 +154,32 @@ enum GuardianRank: String, CaseIterable {
     }
 }
 
+// MARK: - Quick Income Draft
+
+struct IncomeDraft {
+    var amountText: String = ""
+    var scrollMemo: String = ""
+    var ledgerDate: Date = Date()
+    
+    var parsedAmount: Decimal? {
+        let cleaned = amountText
+            .replacingOccurrences(of: ",", with: ".")
+            .replacingOccurrences(of: " ", with: "")
+        guard let val = Decimal(string: cleaned), val > 0 else { return nil }
+        return val
+    }
+    
+    var isValid: Bool {
+        parsedAmount != nil
+    }
+    
+    mutating func reset() {
+        amountText = ""
+        scrollMemo = ""
+        ledgerDate = Date()
+    }
+}
+
 // MARK: - Quick Expense Draft
 
 struct CoinFlowDraft {
@@ -198,6 +226,7 @@ final class TreasureDashboardViewModel: ObservableObject {
     
     @Published var vaultState: VaultLoadingState<VaultDashboardSnapshot> = .idle
     @Published var expenseDraft = CoinFlowDraft()
+    @Published var incomeDraft = IncomeDraft()
     @Published var quickGuilds: [GuildQuickPick] = []
     @Published var isExpenseSheetOpen = false
     @Published var isIncomeSheetOpen = false
@@ -231,8 +260,20 @@ final class TreasureDashboardViewModel: ObservableObject {
         viewContext.perform { [weak self] in
             guard let self = self else { return }
             
-            // 1) Fetch active epoch
-            guard let epoch = self.fetchReigningEpoch() else {
+            // 1) Fetch active epoch, transition if horizon passed (2.1 Epoch Transition)
+            var epoch = self.fetchReigningEpoch()
+            if let e = epoch {
+                let horizon = e.value(forKey: "horizonDate") as! Date
+                let calendar = Calendar.current
+                if let horizonStart = calendar.date(from: calendar.dateComponents([.year, .month, .day], from: horizon)),
+                   let todayStart = calendar.date(from: calendar.dateComponents([.year, .month, .day], from: Date())),
+                   horizonStart < todayStart {
+                    self.closeEpochAndCreateNew(from: e)
+                    epoch = self.fetchReigningEpoch()
+                }
+            }
+            
+            guard let epoch = epoch else {
                 DispatchQueue.main.async {
                     self.vaultState = .empty
                 }
@@ -243,15 +284,21 @@ final class TreasureDashboardViewModel: ObservableObject {
             let income = epoch.value(forKey: "incomeBounty") as! NSDecimalNumber
             let origin = epoch.value(forKey: "originDate") as! Date
             let horizon = epoch.value(forKey: "horizonDate") as! Date
-            let currency = epoch.value(forKey: "currencyRune") as! String
+            let rawCurrency = epoch.value(forKey: "currencyRune") as? String ?? "USD"
+            let currency = rawCurrency == "RUB" ? "USD" : rawCurrency
             
-            // 2) Fetch all expenses for this epoch
-            let flows = self.fetchCoinFlows(epochID: epochID, kind: "expense")
-            let totalSpent = flows.reduce(Decimal.zero) { sum, flow in
+            // 2) Fetch expenses and income for this epoch
+            let expenseFlows = self.fetchCoinFlows(epochID: epochID, kind: "expense")
+            let incomeFlows = self.fetchCoinFlows(epochID: epochID, kind: "income")
+            
+            let totalSpent = expenseFlows.reduce(Decimal.zero) { sum, flow in
+                sum + (flow.value(forKey: "treasure") as! NSDecimalNumber).decimalValue
+            }
+            let totalIncome = incomeFlows.reduce(Decimal.zero) { sum, flow in
                 sum + (flow.value(forKey: "treasure") as! NSDecimalNumber).decimalValue
             }
             
-            let remaining = income.decimalValue - totalSpent
+            let remaining = income.decimalValue + totalIncome - totalSpent
             
             // 3) Diagnostic mode check
             let calendar = Calendar.current
@@ -264,8 +311,9 @@ final class TreasureDashboardViewModel: ObservableObject {
             let daysElapsed = max(1, daysSinceOrigin)
             let daysRemaining = max(0, daysTotal - daysElapsed)
             
+            let totalAvailable = income.decimalValue + totalIncome
             let forecast = self.forgeForecast(
-                income: income.decimalValue,
+                income: totalAvailable,
                 totalSpent: totalSpent,
                 daysElapsed: daysElapsed,
                 daysTotal: daysTotal,
@@ -280,7 +328,7 @@ final class TreasureDashboardViewModel: ObservableObject {
             // 5) Evaluate risk guilds
             let riskGuilds = self.evaluateGuildRisks(
                 epochID: epochID,
-                flows: flows,
+                flows: expenseFlows,
                 daysElapsed: daysElapsed,
                 daysTotal: daysTotal
             )
@@ -288,27 +336,32 @@ final class TreasureDashboardViewModel: ObservableObject {
             // 6) Calculate streak & XP
             let streak = self.calculateStreak(epochID: epochID, from: origin)
             let totalXP = self.calculateTotalXP(
-                flowCount: flows.count,
+                flowCount: expenseFlows.count,
                 streakDays: streak,
                 isDiagnosticComplete: !isDiagnostic && daysSinceOrigin >= 7
             )
             let rank = GuardianRank.rank(forXP: totalXP)
             
-            // 7) Load quick guilds
+            // 7) Load today's spent (from DailyTally or compute)
+            let todaySpent = self.fetchTodaySpent(epochID: epochID)
+            
+            // 8) Load quick guilds
             let guilds = self.fetchQuickGuilds()
             
-            // 8) Load privacy setting
+            // 9) Load privacy setting
             let hideAmounts = self.fetchHideTreasures()
             
             // Build snapshot
             let snapshot = VaultDashboardSnapshot(
                 epochID: epochID,
                 incomeBounty: income.decimalValue,
+                totalIncome: totalIncome,
                 originDate: origin,
                 horizonDate: horizon,
                 currencyRune: currency,
                 totalSpent: totalSpent,
                 remainingBalance: remaining,
+                todaySpent: todaySpent,
                 diagnosticDay: diagnosticDay,
                 isDiagnosticMode: isDiagnostic,
                 forecast: forecast,
@@ -362,12 +415,15 @@ final class TreasureDashboardViewModel: ObservableObject {
             
             do {
                 try self.viewContext.save()
+                self.recalcDailyTally(for: self.expenseDraft.ledgerDate, epochID: snapshot.epochID)
                 
                 DispatchQueue.main.async {
+                    VaultHaptics.success()
                     self.expenseDraft.reset()
                     self.isExpenseSheetOpen = false
                     
                     // XP reward
+                    VaultHaptics.light()
                     self.xpJustEarned = self.xpPerExpense
                     self.showXPToast = true
                     
@@ -380,12 +436,59 @@ final class TreasureDashboardViewModel: ObservableObject {
                     self.summonVaultData()
                 }
             } catch {
+                ErrorReporter.shared.report(error, context: "sealExpense")
                 DispatchQueue.main.async {
                     self.toastMessage = NSLocalizedString("common.error", comment: "")
                 }
-                #if DEBUG
-                print("⚠️ Failed to seal expense: \(error)")
-                #endif
+            }
+        }
+    }
+    
+    // MARK: - Seal Income (Save)
+    
+    func sealIncome() {
+        guard let amount = incomeDraft.parsedAmount else { return }
+        guard case .loaded(let snapshot) = vaultState else { return }
+        
+        let now = Date()
+        
+        viewContext.perform { [weak self] in
+            guard let self = self else { return }
+            
+            let flow = NSEntityDescription.insertNewObject(
+                forEntityName: "CoinFlow",
+                into: self.viewContext
+            )
+            
+            flow.setValue(UUID(),                        forKey: "flowID")
+            flow.setValue(snapshot.epochID,             forKey: "epochID")
+            flow.setValue("income",                     forKey: "flowKind")
+            flow.setValue(amount as NSDecimalNumber,    forKey: "treasure")
+            flow.setValue(self.incomeDraft.ledgerDate, forKey: "ledgerDate")
+            flow.setValue(nil,                          forKey: "guildID")
+            flow.setValue(self.incomeDraft.scrollMemo.isEmpty
+                         ? nil : self.incomeDraft.scrollMemo,
+                                                        forKey: "scrollMemo")
+            flow.setValue("manual",                    forKey: "originSource")
+            flow.setValue(now,                         forKey: "mintedAt")
+            flow.setValue(now,                         forKey: "revisedAt")
+            flow.setValue(false,                       forKey: "isBanished")
+            
+            do {
+                try self.viewContext.save()
+                self.recalcDailyTally(for: self.incomeDraft.ledgerDate, epochID: snapshot.epochID)
+                
+                DispatchQueue.main.async {
+                    VaultHaptics.success()
+                    self.incomeDraft.reset()
+                    self.isIncomeSheetOpen = false
+                    self.summonVaultData()
+                }
+            } catch {
+                ErrorReporter.shared.report(error, context: "sealIncome")
+                DispatchQueue.main.async {
+                    self.toastMessage = NSLocalizedString("common.error", comment: "")
+                }
             }
         }
     }
@@ -400,7 +503,11 @@ final class TreasureDashboardViewModel: ObservableObject {
             if let rulebook = self.fetchGuildRulebook() {
                 rulebook.setValue(self.hideTreasures, forKey: "hideTreasures")
                 rulebook.setValue(Date(),             forKey: "revisedAt")
-                try? self.viewContext.save()
+                do {
+                    try self.viewContext.save()
+                } catch {
+                    ErrorReporter.shared.report(error, context: "toggleTreasureVisibility")
+                }
             }
         }
     }
@@ -411,7 +518,7 @@ final class TreasureDashboardViewModel: ObservableObject {
         if hideTreasures { return "•••" }
         let formatter = NumberFormatter()
         formatter.numberStyle = .currency
-        formatter.currencyCode = currency
+        formatter.currencyCode = currency == "RUB" ? "USD" : currency
         formatter.maximumFractionDigits = 0
         return formatter.string(from: value as NSDecimalNumber) ?? "\(value)"
     }
@@ -434,6 +541,52 @@ extension TreasureDashboardViewModel {
         request.predicate = NSPredicate(format: "isReigning == YES")
         request.fetchLimit = 1
         return try? viewContext.fetch(request).first
+    }
+    
+    /// 2.1 Epoch Transition: Close current period and create new one (transfer remaining balance)
+    private func closeEpochAndCreateNew(from oldEpoch: NSManagedObject) {
+        let calendar = Calendar.current
+        let oldHorizon = oldEpoch.value(forKey: "horizonDate") as! Date
+        let incomeBounty = oldEpoch.value(forKey: "incomeBounty") as! NSDecimalNumber
+        let rawCurrency = oldEpoch.value(forKey: "currencyRune") as! String
+        let currency = rawCurrency == "RUB" ? "USD" : rawCurrency
+        let calculusMode = oldEpoch.value(forKey: "calculusMode") as! String
+        let spendingPath = oldEpoch.value(forKey: "spendingPath") as! String
+        let oldEpochID = oldEpoch.value(forKey: "epochID") as! UUID
+        
+        // Compute remaining balance
+        let expenseFlows = fetchCoinFlows(epochID: oldEpochID, kind: "expense")
+        let incomeFlows = fetchCoinFlows(epochID: oldEpochID, kind: "income")
+        let totalSpent = expenseFlows.reduce(Decimal.zero) { $0 + (($1.value(forKey: "treasure") as? NSDecimalNumber)?.decimalValue ?? 0) }
+        let totalIncome = incomeFlows.reduce(Decimal.zero) { $0 + (($1.value(forKey: "treasure") as? NSDecimalNumber)?.decimalValue ?? 0) }
+        let remaining = incomeBounty.decimalValue + totalIncome - totalSpent
+        
+        do {
+            oldEpoch.setValue(false, forKey: "isReigning")
+            oldEpoch.setValue(Date(), forKey: "revisedAt")
+            
+            let newOrigin = calendar.date(byAdding: .day, value: 1, to: oldHorizon)!
+            let newHorizon = calculusMode == "calendarMonth"
+                ? calendar.endOfMonth(for: newOrigin)
+                : calendar.date(byAdding: .day, value: 30, to: newOrigin) ?? newOrigin
+            
+            let newEpoch = NSEntityDescription.insertNewObject(forEntityName: "TreasureEpoch", into: viewContext)
+            let now = Date()
+            newEpoch.setValue(UUID(), forKey: "epochID")
+            newEpoch.setValue(newOrigin, forKey: "originDate")
+            newEpoch.setValue(newHorizon, forKey: "horizonDate")
+            newEpoch.setValue((incomeBounty.decimalValue + max(remaining, 0)) as NSDecimalNumber, forKey: "incomeBounty")
+            newEpoch.setValue(currency, forKey: "currencyRune")
+            newEpoch.setValue(now, forKey: "mintedAt")
+            newEpoch.setValue(now, forKey: "revisedAt")
+            newEpoch.setValue(calculusMode, forKey: "calculusMode")
+            newEpoch.setValue(spendingPath, forKey: "spendingPath")
+            newEpoch.setValue(true, forKey: "isReigning")
+            
+            try viewContext.save()
+        } catch {
+            ErrorReporter.shared.report(error, context: "closeEpochAndCreateNew")
+        }
     }
     
     private func fetchCoinFlows(epochID: UUID, kind: String) -> [NSManagedObject] {
@@ -477,6 +630,111 @@ extension TreasureDashboardViewModel {
     private func fetchHideTreasures() -> Bool {
         guard let rulebook = fetchGuildRulebook() else { return false }
         return rulebook.value(forKey: "hideTreasures") as? Bool ?? false
+    }
+    
+    /// 2.4 DailyTally: Fetch today's spent from DailyTally or compute from flows
+    private func fetchTodaySpent(epochID: UUID) -> Decimal {
+        let calendar = Calendar.current
+        let today = Date()
+        guard let dayStart = calendar.date(from: calendar.dateComponents([.year, .month, .day], from: today)) else {
+            return 0
+        }
+        let dayEnd = calendar.date(byAdding: .day, value: 1, to: dayStart)!
+        
+        // Try DailyTally first
+        let tallyRequest = NSFetchRequest<NSManagedObject>(entityName: "DailyTally")
+        tallyRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "epochID == %@", epochID as CVarArg),
+            NSPredicate(format: "tallyDate == %@", dayStart as NSDate)
+        ])
+        tallyRequest.fetchLimit = 1
+        
+        if let tally = try? viewContext.fetch(tallyRequest).first,
+           let drain = tally.value(forKey: "totalDrain") as? NSDecimalNumber {
+            return drain.decimalValue
+        }
+        
+        // Fallback: sum today's expense flows
+        let flowRequest = NSFetchRequest<NSManagedObject>(entityName: "CoinFlow")
+        flowRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "epochID == %@", epochID as CVarArg),
+            NSPredicate(format: "flowKind IN %@", argumentArray: [["expense", "tithe"]]),
+            NSPredicate(format: "ledgerDate >= %@", dayStart as NSDate),
+            NSPredicate(format: "ledgerDate < %@", dayEnd as NSDate),
+            NSPredicate(format: "isBanished == NO")
+        ])
+        
+        guard let flows = try? viewContext.fetch(flowRequest) else { return 0 }
+        return flows.reduce(Decimal.zero) { sum, flow in
+            sum + ((flow.value(forKey: "treasure") as? NSDecimalNumber)?.decimalValue ?? 0)
+        }
+    }
+    
+    /// 2.4 DailyTally: Recalculate daily aggregate for a given date
+    private func recalcDailyTally(for date: Date, epochID: UUID) {
+        let calendar = Calendar.current
+        guard let dayStart = calendar.date(from: calendar.dateComponents([.year, .month, .day], from: date)) else { return }
+        let dayEnd = calendar.date(byAdding: .day, value: 1, to: dayStart)!
+        
+        let flowRequest = NSFetchRequest<NSManagedObject>(entityName: "CoinFlow")
+        flowRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "epochID == %@", epochID as CVarArg),
+            NSPredicate(format: "ledgerDate >= %@", dayStart as NSDate),
+            NSPredicate(format: "ledgerDate < %@", dayEnd as NSDate),
+            NSPredicate(format: "isBanished == NO")
+        ])
+        
+        do {
+            let flows = try viewContext.fetch(flowRequest)
+            var totalDrain: Decimal = 0
+            var totalInflow: Decimal = 0
+            var biggestDrain: Decimal = 0
+            var biggestDrainGuild: UUID?
+            
+            for flow in flows {
+                let kind = flow.value(forKey: "flowKind") as? String ?? "expense"
+                let amount = (flow.value(forKey: "treasure") as? NSDecimalNumber)?.decimalValue ?? 0
+                if kind == "expense" || kind == "tithe" {
+                    totalDrain += amount
+                    if amount > biggestDrain {
+                        biggestDrain = amount
+                        biggestDrainGuild = flow.value(forKey: "guildID") as? UUID
+                    }
+                } else if kind == "income" {
+                    totalInflow += amount
+                }
+            }
+            
+            let tallyRequest = NSFetchRequest<NSManagedObject>(entityName: "DailyTally")
+            tallyRequest.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+                NSPredicate(format: "epochID == %@", epochID as CVarArg),
+                NSPredicate(format: "tallyDate == %@", dayStart as NSDate)
+            ])
+            tallyRequest.fetchLimit = 1
+            
+            let now = Date()
+            if let existing = try viewContext.fetch(tallyRequest).first {
+                existing.setValue(totalDrain as NSDecimalNumber, forKey: "totalDrain")
+                existing.setValue(totalInflow as NSDecimalNumber, forKey: "totalInflow")
+                existing.setValue(biggestDrain as NSDecimalNumber, forKey: "biggestDrain")
+                existing.setValue(biggestDrainGuild, forKey: "biggestDrainGuild")
+                existing.setValue(now, forKey: "revisedAt")
+            } else {
+                let tally = NSEntityDescription.insertNewObject(forEntityName: "DailyTally", into: viewContext)
+                tally.setValue(UUID(), forKey: "tallyID")
+                tally.setValue(epochID, forKey: "epochID")
+                tally.setValue(dayStart, forKey: "tallyDate")
+                tally.setValue(totalDrain as NSDecimalNumber, forKey: "totalDrain")
+                tally.setValue(totalInflow as NSDecimalNumber, forKey: "totalInflow")
+                tally.setValue(Decimal.zero as NSDecimalNumber, forKey: "tithePlanned")
+                tally.setValue(biggestDrain as NSDecimalNumber, forKey: "biggestDrain")
+                tally.setValue(biggestDrainGuild, forKey: "biggestDrainGuild")
+                tally.setValue(now, forKey: "revisedAt")
+            }
+            try viewContext.save()
+        } catch {
+            ErrorReporter.shared.report(error, context: "recalcDailyTally", showToast: false)
+        }
     }
 }
 

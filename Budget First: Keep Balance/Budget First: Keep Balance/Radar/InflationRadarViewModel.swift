@@ -404,33 +404,42 @@ final class InflationRadarViewModel: ObservableObject {
         guard let draft = stampDraft,
               let price = draft.parsedPrice else { return }
         
+        let commodityID = draft.commodityID
+        let recordedAt = draft.recordedAt
+        let scrollMemo = draft.scrollMemo
+        
         let now = Date()
         
         viewContext.perform { [weak self] in
             guard let self = self else { return }
             
-            let stamp = NSEntityDescription.insertNewObject(
-                forEntityName: "PriceStamp",
-                into: self.viewContext
-            )
-            
-            stamp.setValue(UUID(),                       forKey: "stampID")
-            stamp.setValue(draft.commodityID,            forKey: "commodityID")
-            stamp.setValue(price as NSDecimalNumber,     forKey: "stampPrice")
-            stamp.setValue(draft.recordedAt,             forKey: "recordedAt")
-            stamp.setValue(draft.scrollMemo.isEmpty
-                          ? nil : draft.scrollMemo,     forKey: "scrollMemo")
-            stamp.setValue(now,                          forKey: "mintedAt")
-            
-            // Update commodity revisedAt
-            self.touchCommodity(id: draft.commodityID, date: now)
-            
-            try? self.viewContext.save()
-            
-            DispatchQueue.main.async {
-                self.stampDraft = nil
-                self.isAddStampSheetOpen = false
-                self.summonRadar()
+            do {
+                let stamp = NSEntityDescription.insertNewObject(
+                    forEntityName: "PriceStamp",
+                    into: self.viewContext
+                )
+                
+                stamp.setValue(UUID(),                       forKey: "stampID")
+                stamp.setValue(commodityID,                  forKey: "commodityID")
+                stamp.setValue(price as NSDecimalNumber,     forKey: "stampPrice")
+                stamp.setValue(recordedAt,                   forKey: "recordedAt")
+                stamp.setValue(scrollMemo.isEmpty ? nil : scrollMemo, forKey: "scrollMemo")
+                stamp.setValue(now,                          forKey: "mintedAt")
+                
+                self.touchCommodity(id: commodityID, date: now)
+                
+                try self.viewContext.save()
+                
+                DispatchQueue.main.async {
+                    self.isAddStampSheetOpen = false
+                    self.summonRadar()
+                }
+            } catch {
+                ErrorReporter.shared.report(error, context: "sealPriceStamp")
+                DispatchQueue.main.async {
+                    self.isAddStampSheetOpen = false
+                    self.stampDraft = nil
+                }
             }
         }
     }
@@ -583,7 +592,8 @@ extension InflationRadarViewModel {
         request.predicate = NSPredicate(format: "isReigning == YES")
         request.fetchLimit = 1
         guard let epoch = try? viewContext.fetch(request).first else { return "USD" }
-        return epoch.value(forKey: "currencyRune") as? String ?? "USD"
+        let raw = epoch.value(forKey: "currencyRune") as? String ?? "USD"
+        return raw == "RUB" ? "USD" : raw
     }
     
     private func applySorting(_ cards: [CommodityCard]) -> [CommodityCard] {

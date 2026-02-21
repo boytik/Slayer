@@ -64,6 +64,30 @@ struct ManagedTitheRow: Identifiable {
     var isHonored: Bool
 }
 
+// MARK: - Guild Draft (для добавления категории)
+
+struct GuildDraft {
+    var guildTitle: String = ""
+    var selectedIcon: String = "folder.fill"
+    
+    var isValid: Bool {
+        !guildTitle.trimmingCharacters(in: .whitespaces).isEmpty
+    }
+    
+    mutating func reset() {
+        guildTitle = ""
+        selectedIcon = "folder.fill"
+    }
+    
+    static let availableIcons: [String] = [
+        "fork.knife", "car.fill", "house.fill", "bolt.fill",
+        "repeat.circle.fill", "heart.fill", "gamecontroller.fill",
+        "bag.fill", "person.2.fill", "ellipsis.circle.fill",
+        "cart.fill", "cup.and.saucer.fill", "fuelpump.fill",
+        "tshirt.fill", "book.fill", "lightbulb.fill", "folder.fill"
+    ]
+}
+
 // MARK: - Tithe Draft
 
 struct TitheDraft {
@@ -177,13 +201,16 @@ final class GuildSettingsViewModel: ObservableObject {
     @Published var isAliasEditorOpen = false
     @Published var isStatsSheetOpen = false
     @Published var isGuildManagerOpen = false
+    @Published var isAddGuildSheetOpen = false
     @Published var isTitheManagerOpen = false
     @Published var isTitheEditorOpen = false
     @Published var isExportSheetOpen = false
     @Published var isResetConfirmOpen = false
     @Published var isShareSheetOpen = false
+    @Published var guildToDelete: UUID? = nil
     
     // Drafts
+    @Published var guildDraft = GuildDraft()
     @Published var titheDraft = TitheDraft()
     @Published var aliasText: String = ""
     
@@ -319,6 +346,67 @@ final class GuildSettingsViewModel: ObservableObject {
         }
     }
     
+    func beginNewGuild() {
+        guildDraft.reset()
+        isAddGuildSheetOpen = true
+    }
+    
+    func requestDeleteGuild(_ guildID: UUID) {
+        guildToDelete = guildID
+    }
+    
+    func confirmDeleteGuild() {
+        guard let id = guildToDelete else { return }
+        guildToDelete = nil
+        banishGuild(id: id)
+    }
+    
+    func sealGuild() {
+        guard guildDraft.isValid else { return }
+        
+        let title = guildDraft.guildTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let icon = guildDraft.selectedIcon
+        
+        viewContext.perform { [weak self] in
+            guard let self = self else { return }
+            
+            let request = NSFetchRequest<NSManagedObject>(entityName: "SpendingGuild")
+            request.sortDescriptors = [NSSortDescriptor(key: "rankOrder", ascending: false)]
+            request.fetchLimit = 1
+            let maxOrder = (try? self.viewContext.fetch(request).first)
+                .flatMap { $0.value(forKey: "rankOrder") as? Int16 }
+                .map { $0 + 1 } ?? 0
+            
+            let guild = NSEntityDescription.insertNewObject(
+                forEntityName: "SpendingGuild",
+                into: self.viewContext
+            )
+            let now = Date()
+            guild.setValue(UUID(),           forKey: "guildID")
+            guild.setValue(title,            forKey: "guildTitle")
+            guild.setValue(icon,             forKey: "emblemIcon")
+            guild.setValue(maxOrder,         forKey: "rankOrder")
+            guild.setValue(false,            forKey: "isCloaked")
+            guild.setValue(false,            forKey: "isPinned")
+            guild.setValue(false,            forKey: "isPatrolled")
+            guild.setValue(0.05,             forKey: "expectedTribute")
+            guild.setValue(false,            forKey: "isAncient")
+            guild.setValue(now,              forKey: "mintedAt")
+            guild.setValue(now,              forKey: "revisedAt")
+            
+            do {
+                try self.viewContext.save()
+                DispatchQueue.main.async {
+                    self.guildDraft.reset()
+                    self.isAddGuildSheetOpen = false
+                    self.summonGuildHall()
+                }
+            } catch {
+                ErrorReporter.shared.report(error, context: "sealGuild")
+            }
+        }
+    }
+    
     // MARK: - Tithe Management
     
     func beginNewTithe() {
@@ -402,6 +490,21 @@ final class GuildSettingsViewModel: ObservableObject {
                 self.viewContext.delete(tithe)
                 try? self.viewContext.save()
             }
+            
+            DispatchQueue.main.async { self.summonGuildHall() }
+        }
+    }
+    
+    func banishGuild(id: UUID) {
+        viewContext.perform { [weak self] in
+            guard let self = self,
+                  let guild = self.fetchGuild(id: id) else { return }
+            
+            let isAncient = guild.value(forKey: "isAncient") as? Bool ?? true
+            guard !isAncient else { return }
+            
+            self.viewContext.delete(guild)
+            try? self.viewContext.save()
             
             DispatchQueue.main.async { self.summonGuildHall() }
         }

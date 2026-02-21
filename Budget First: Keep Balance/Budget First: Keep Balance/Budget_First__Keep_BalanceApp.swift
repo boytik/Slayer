@@ -5,6 +5,7 @@
 //  Financial Literacy Gamified Tracker
 //
 
+import CoreData
 import SwiftUI
 
 @main

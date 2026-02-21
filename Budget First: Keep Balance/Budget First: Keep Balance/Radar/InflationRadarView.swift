@@ -56,12 +56,12 @@ struct InflationRadarView: View {
                 }
             }
         }
-        .sheet(isPresented: $radar.isAddCommoditySheetOpen) {
+        .fullScreenCover(isPresented: $radar.isAddCommoditySheetOpen) {
             AddCommoditySheet(radar: radar)
-                .presentationDetents([.medium])
-                .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $radar.isAddStampSheetOpen) {
+        .sheet(isPresented: $radar.isAddStampSheetOpen, onDismiss: {
+            radar.stampDraft = nil
+        }) {
             if radar.stampDraft != nil {
                 AddPriceStampSheet(radar: radar)
                     .presentationDetents([.medium])
@@ -177,6 +177,9 @@ private struct RadarSummaryCard: View {
     @ObservedObject var radar: InflationRadarViewModel
     
     @State private var appeared = false
+    @State private var headerIconScale: CGFloat = 0.6
+    @State private var flameScale: CGFloat = 0.5
+    @State private var dealScale: CGFloat = 0.5
     
     var body: some View {
         VStack(spacing: 14) {
@@ -184,10 +187,11 @@ private struct RadarSummaryCard: View {
             HStack {
                 Image(systemName: "chart.line.uptrend.xyaxis.circle.fill")
                     .foregroundColor(.sovereignGold)
-                    .font(.system(size: 18))
+                    .font(.system(size: 24))
+                    .scaleEffect(headerIconScale)
                 
                 Text("Your Inflation Overview")
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
                 
                 Spacer()
@@ -198,7 +202,8 @@ private struct RadarSummaryCard: View {
                 SummaryMiniStat(
                     value: "\(stats.totalCommodities)",
                     label: "Products",
-                    icon: "cube.fill"
+                    icon: "cube.fill",
+                    animationDelay: 0.1
                 )
                 
                 Spacer()
@@ -206,7 +211,8 @@ private struct RadarSummaryCard: View {
                 SummaryMiniStat(
                     value: "\(stats.totalStamps)",
                     label: "Price Logs",
-                    icon: "tag.fill"
+                    icon: "tag.fill",
+                    animationDelay: 0.2
                 )
                 
                 Spacer()
@@ -216,13 +222,15 @@ private struct RadarSummaryCard: View {
                         value: radar.formatPercent(avg),
                         label: "Avg Change",
                         icon: "percent",
-                        valueColor: avg > 0 ? .rubyDebt : avg < 0 ? .emeraldProfit : .sovereignGold
+                        valueColor: avg > 0 ? .rubyDebt : avg < 0 ? .emeraldProfit : .sovereignGold,
+                        animationDelay: 0.3
                     )
                 } else {
                     SummaryMiniStat(
                         value: "—",
                         label: "Avg Change",
-                        icon: "percent"
+                        icon: "percent",
+                        animationDelay: 0.3
                     )
                 }
             }
@@ -231,32 +239,34 @@ private struct RadarSummaryCard: View {
             if stats.highestRiser != nil || stats.bestDeal != nil {
                 Divider().background(Color.titaniumEdge.opacity(0.3))
                 
-                VStack(spacing: 6) {
+                VStack(spacing: 8) {
                     if let riser = stats.highestRiser, let pct = stats.highestRisePercent {
-                        HStack(spacing: 6) {
+                        HStack(spacing: 8) {
                             Image(systemName: "flame.fill")
-                                .font(.system(size: 11))
+                                .font(.system(size: 16))
                                 .foregroundColor(.rubyDebt)
+                                .scaleEffect(flameScale)
                             Text("Biggest rise:")
-                                .font(.system(size: 12, design: .rounded))
+                                .font(.system(size: 15, design: .rounded))
                                 .foregroundColor(.pewterNote)
                             Text("\(riser) \(radar.formatPercent(pct))")
-                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundColor(.rubyDebt)
                             Spacer()
                         }
                     }
                     
                     if let deal = stats.bestDeal, let pct = stats.bestDealPercent {
-                        HStack(spacing: 6) {
+                        HStack(spacing: 8) {
                             Image(systemName: "arrow.down.circle.fill")
-                                .font(.system(size: 11))
+                                .font(.system(size: 16))
                                 .foregroundColor(.emeraldProfit)
+                                .scaleEffect(dealScale)
                             Text("Best deal:")
-                                .font(.system(size: 12, design: .rounded))
+                                .font(.system(size: 15, design: .rounded))
                                 .foregroundColor(.pewterNote)
                             Text("\(deal) \(radar.formatPercent(pct))")
-                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundColor(.emeraldProfit)
                             Spacer()
                         }
@@ -272,6 +282,13 @@ private struct RadarSummaryCard: View {
             withAnimation(.easeOut(duration: 0.4).delay(0.1)) {
                 appeared = true
             }
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) {
+                headerIconScale = 1.0
+            }
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6).delay(0.25)) {
+                flameScale = 1.0
+                dealScale = 1.0
+            }
         }
     }
 }
@@ -281,22 +298,31 @@ private struct SummaryMiniStat: View {
     let label: String
     let icon: String
     var valueColor: Color = .platinumInk
+    var animationDelay: Double = 0
+    
+    @State private var iconScale: CGFloat = 0.5
     
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 8) {
             Image(systemName: icon)
-                .font(.system(size: 11))
+                .font(.system(size: 16))
                 .foregroundColor(.sovereignGold)
+                .scaleEffect(iconScale)
             
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(value)
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(valueColor)
                     .lineLimit(1)
                 
                 Text(label)
-                    .font(.system(size: 10, weight: .regular, design: .rounded))
+                    .font(.system(size: 13, weight: .regular, design: .rounded))
                     .foregroundColor(.pewterNote)
+            }
+        }
+        .onAppear {
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6).delay(animationDelay)) {
+                iconScale = 1.0
             }
         }
     }
@@ -356,12 +382,15 @@ private struct CommodityCardView: View {
     @ObservedObject var radar: InflationRadarViewModel
     
     @State private var appeared = false
+    @State private var showDeleteConfirmation = false
+    @State private var iconScale: CGFloat = 0.5
+    @State private var subtitleIconScale: CGFloat = 0.5
     
     var body: some View {
         VStack(spacing: 12) {
             // Header row
             HStack(spacing: 12) {
-                // Icon
+                // Icon с анимацией
                 ZStack {
                     RoundedRectangle(cornerRadius: 10)
                         .fill(card.trend.trendColor.opacity(0.12))
@@ -370,26 +399,28 @@ private struct CommodityCardView: View {
                     Image(systemName: card.emblemIcon)
                         .font(.system(size: 18))
                         .foregroundColor(card.trend.trendColor)
+                        .scaleEffect(iconScale)
                 }
                 
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(card.commodityName)
                         .font(.system(size: 16, weight: .bold, design: .rounded))
                         .foregroundColor(.platinumInk)
                         .lineLimit(1)
                     
-                    HStack(spacing: 4) {
+                    HStack(spacing: 6) {
                         Image(systemName: "storefront.fill")
-                            .font(.system(size: 10))
+                            .font(.system(size: 13))
                             .foregroundColor(.pewterNote)
+                            .scaleEffect(subtitleIconScale)
                         
                         Text(card.merchantName)
-                            .font(.system(size: 12, weight: .regular, design: .rounded))
+                            .font(.system(size: 15, weight: .regular, design: .rounded))
                             .foregroundColor(.pewterNote)
                         
                         if let unit = card.measureUnit, !unit.isEmpty {
                             Text("· \(unit)")
-                                .font(.system(size: 12, weight: .regular, design: .rounded))
+                                .font(.system(size: 15, weight: .regular, design: .rounded))
                                 .foregroundColor(.pewterNote)
                         }
                     }
@@ -485,7 +516,7 @@ private struct CommodityCardView: View {
                 
                 // Delete
                 Button {
-                    radar.banishCommodity(id: card.id)
+                    showDeleteConfirmation = true
                 } label: {
                     Image(systemName: "trash")
                         .font(.system(size: 14))
@@ -494,12 +525,26 @@ private struct CommodityCardView: View {
             }
         }
         .padding(16)
-        .background(radarCard)
+        .background(commodityCardBackground)
         .opacity(appeared ? 1.0 : 0)
         .offset(y: appeared ? 0 : 20)
+        .confirmationDialog(NSLocalizedString("inflation.deleteConfirmTitle", comment: ""), isPresented: $showDeleteConfirmation, titleVisibility: .visible) {
+            Button(NSLocalizedString("common.delete", comment: ""), role: .destructive) {
+                radar.banishCommodity(id: card.id)
+            }
+            Button(NSLocalizedString("expense.cancel", comment: ""), role: .cancel) {}
+        } message: {
+            Text(NSLocalizedString("inflation.deleteConfirmMessage", comment: ""))
+        }
         .onAppear {
             withAnimation(.easeOut(duration: 0.35)) {
                 appeared = true
+            }
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6).delay(0.15)) {
+                iconScale = 1.0
+            }
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6).delay(0.25)) {
+                subtitleIconScale = 1.0
             }
         }
     }
@@ -791,11 +836,12 @@ private struct AddPriceStampSheet: View {
                         }
                         .padding(.horizontal, 20)
                         
-                        // Date
+                        // Date (только сегодня и прошлое)
                         if let draft = Binding($radar.stampDraft) {
                             DatePicker(
                                 "Purchase Date",
                                 selection: draft.recordedAt,
+                                in: Date.distantPast...Date(),
                                 displayedComponents: .date
                             )
                             .tint(.sovereignGold)
@@ -826,8 +872,7 @@ private struct AddPriceStampSheet: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button(NSLocalizedString("expense.cancel", comment: "")) {
-                        radar.stampDraft = nil
-                        dismiss()
+                        radar.isAddStampSheetOpen = false
                     }
                     .foregroundColor(.silverScript)
                 }
@@ -1229,6 +1274,17 @@ private var radarCard: some View {
         .overlay(
             RoundedRectangle(cornerRadius: 14)
                 .stroke(Color.titaniumEdge.opacity(0.4), lineWidth: 0.5)
+        )
+}
+
+// MARK: - Commodity Card Background (белая рамка)
+
+private var commodityCardBackground: some View {
+    RoundedRectangle(cornerRadius: 14)
+        .fill(Color.ironSafe)
+        .overlay(
+            RoundedRectangle(cornerRadius: 14)
+                .stroke(Color.white.opacity(0.35), lineWidth: 1)
         )
 }
 

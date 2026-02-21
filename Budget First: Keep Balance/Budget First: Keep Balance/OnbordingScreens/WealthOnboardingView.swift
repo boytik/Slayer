@@ -7,6 +7,7 @@
 //  Keyboard-adaptive, iOS 16+ compatible, EN/FR localized.
 //
 
+import CoreData
 import SwiftUI
 
 // MARK: - Main Onboarding View
@@ -17,6 +18,28 @@ struct WealthOnboardingView: View {
     
     @StateObject private var questGuide = WealthOnboardingViewModel()
     @Environment(\.managedObjectContext) private var vaultContext
+    
+    private var chapterBinding: Binding<ScrollChapter> {
+        Binding(
+            get: { questGuide.currentChapter },
+            set: { newValue in
+                let oldValue = questGuide.currentChapter
+                if newValue.rawValue < oldValue.rawValue {
+                    questGuide.currentChapter = newValue
+                    return
+                }
+                if oldValue == .vaultConfig && newValue == .guildPledge && !questGuide.canProceedFromConfig {
+                    questGuide.bountyValidationNote = "Enter a valid income amount"
+                    return
+                }
+                if oldValue == .guildPledge && newValue == .finalSeal && !questGuide.canProceedFromPledge {
+                    return
+                }
+                questGuide.bountyValidationNote = nil
+                questGuide.currentChapter = newValue
+            }
+        )
+    }
     
     var body: some View {
         ZStack {
@@ -29,14 +52,13 @@ struct WealthOnboardingView: View {
                     .padding(.horizontal, 24)
                 
                 // Chapter content
-                TabView(selection: $questGuide.currentChapter) {
+                TabView(selection: chapterBinding) {
                     ForEach(ScrollChapter.allCases, id: \.self) { chapter in
                         chapterContent(for: chapter)
                             .tag(chapter)
                     }
                 }
                 .tabViewStyle(.page(indexDisplayMode: .never))
-                .disabled(true) // navigation via buttons only
                 .animation(.easeInOut(duration: 0.4), value: questGuide.currentChapter)
                 
                 // Navigation controls
@@ -396,55 +418,54 @@ private struct InflationMapSlide: View {
         VStack(spacing: 0) {
             Spacer()
             
-            // Price chart visual
-            ZStack {
-                RoundedRectangle(cornerRadius: 16)
-                    .fill(Color.ironSafe)
-                    .frame(width: 280, height: 170)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16)
-                            .stroke(Color.titaniumEdge, lineWidth: 1)
-                    )
+            // Price chart visual — карточка с контентом внутри
+            VStack(spacing: 8) {
+                // Header
+                HStack {
+                    Image(systemName: "cart.fill")
+                        .foregroundColor(.sovereignGold)
+                        .opacity(iconOpacity)
+                    Text("Milk · 1L")
+                        .font(.system(size: 12, weight: .semibold, design: .rounded))
+                        .foregroundColor(.platinumInk)
+                        .opacity(iconOpacity)
+                    Spacer()
+                    Text("↑ 28%")
+                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                        .foregroundColor(.amberAlert)
+                        .opacity(iconOpacity)
+                }
                 
-                VStack(spacing: 8) {
-                    // Header
-                    HStack {
-                        Image(systemName: "cart.fill")
-                            .foregroundColor(.sovereignGold)
-                            .opacity(iconOpacity)
-                        Text("Milk · 1L")
-                            .font(.system(size: 12, weight: .semibold, design: .rounded))
-                            .foregroundColor(.platinumInk)
-                            .opacity(iconOpacity)
-                        Spacer()
-                        Text("↑ 28%")
-                            .font(.system(size: 12, weight: .bold, design: .rounded))
-                            .foregroundColor(.amberAlert)
-                            .opacity(iconOpacity)
-                    }
-                    .padding(.horizontal, 16)
-                    
-                    // Bars
-                    HStack(alignment: .bottom, spacing: 20) {
-                        ForEach(0..<5, id: \.self) { i in
-                            VStack(spacing: 4) {
-                                RoundedRectangle(cornerRadius: 4)
-                                    .fill(i == 4
-                                          ? LinearGradient(colors: [.amberAlert, .sovereignGold],
-                                                           startPoint: .bottom, endPoint: .top)
-                                          : LinearGradient(colors: [.dustyDoubloon.opacity(0.5), .dustyDoubloon.opacity(0.3)],
-                                                           startPoint: .bottom, endPoint: .top))
-                                    .frame(width: 28, height: 80 * chartBarsHeight[i])
-                                
-                                Text(months[i])
-                                    .font(.system(size: 9, weight: .medium, design: .rounded))
-                                    .foregroundColor(.pewterNote)
-                            }
+                // Bars
+                HStack(alignment: .bottom, spacing: 20) {
+                    ForEach(0..<5, id: \.self) { i in
+                        VStack(spacing: 4) {
+                            RoundedRectangle(cornerRadius: 4)
+                                .fill(i == 4
+                                      ? LinearGradient(colors: [.amberAlert, .sovereignGold],
+                                                       startPoint: .bottom, endPoint: .top)
+                                      : LinearGradient(colors: [.dustyDoubloon.opacity(0.5), .dustyDoubloon.opacity(0.3)],
+                                                       startPoint: .bottom, endPoint: .top))
+                                .frame(width: 28, height: 80 * chartBarsHeight[i])
+                            
+                            Text(months[i])
+                                .font(.system(size: 9, weight: .medium, design: .rounded))
+                                .foregroundColor(.pewterNote)
                         }
                     }
-                    .frame(height: 100)
                 }
+                .frame(height: 100)
             }
+            .padding(16)
+            .frame(width: 280, height: 170)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(Color.ironSafe)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 16)
+                    .stroke(Color.titaniumEdge, lineWidth: 1)
+            )
             
             Spacer().frame(height: 40)
             

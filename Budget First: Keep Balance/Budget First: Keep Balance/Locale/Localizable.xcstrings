@@ -1,638 +1,2068 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    
+    "" : {
+
+    },
+    "—" : {
+
+    },
+    "·" : {
+
+    },
+    "· %@" : {
+
+    },
+    "(%lld)" : {
+
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld days" : {
+
+    },
+    "%lld entries" : {
+
+    },
+    "%lld logs" : {
+
+    },
+    "%lld of 5 selected" : {
+
+    },
+    "%lld price entries recorded" : {
+
+    },
+    "%lld selected" : {
+
+    },
+    "%lld XP" : {
+
+    },
+    "%lld%%" : {
+
+    },
+    "↑ 28%" : {
+
+    },
+    "+%@ from extra income" : {
+
+    },
+    "🔥" : {
+
+    },
+    "₿" : {
+
+    },
+    "0" : {
+
+    },
+    "0.00" : {
+
+    },
+    "7-DAY DIAGNOSTIC" : {
+
+    },
+    "Amount" : {
+
+    },
     "app.name" : {
       "extractionState" : "manual",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Budget First" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Budget First" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Budget First"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Budget First"
+          }
+        }
       }
     },
+    "Auto-include in spending calculations" : {
 
-    "loading.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Forging your vault…" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Préparation du coffre…" } }
-      }
     },
-    "loading.subtitle" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Counting every coin" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Chaque pièce compte" } }
-      }
-    },
+    "Back" : {
 
-    "onboarding.welcome.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Welcome, Guardian" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Bienvenue, Gardien" } }
-      }
     },
-    "onboarding.welcome.body" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your financial journey starts here.\nTrack spending, spot risks, and keep balance." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Votre parcours financier commence ici.\nSuivez vos dépenses, repérez les risques, gardez l'équilibre." } }
-      }
-    },
-    "onboarding.diagnostic.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "7-Day Diagnostic" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Diagnostic de 7 jours" } }
-      }
-    },
-    "onboarding.diagnostic.body" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Log expenses for one week.\nWe'll forecast if your budget survives the month." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Notez vos dépenses pendant une semaine.\nNous prédirons si votre budget tiendra le mois." } }
-      }
-    },
-    "onboarding.inflation.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Inflation Radar" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Radar d'inflation" } }
-      }
-    },
-    "onboarding.inflation.body" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Track the same product over time.\nSee how prices really change at your store." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivez le même produit au fil du temps.\nVoyez comment les prix changent dans votre magasin." } }
-      }
-    },
-    "onboarding.gamification.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Level Up Your Finances" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Montez en niveau" } }
-      }
-    },
-    "onboarding.gamification.body" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Earn XP for logging expenses.\nBuild streaks and unlock guardian ranks." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Gagnez de l'XP en notant vos dépenses.\nConstruisez des séries et débloquez des rangs." } }
-      }
-    },
-    "onboarding.start" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Enter the Vault" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Entrer dans le coffre" } }
-      }
-    },
-    "onboarding.next" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Next" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivant" } }
-      }
-    },
-    "onboarding.skip" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Skip" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Passer" } }
-      }
-    },
+    "Best deal:" : {
 
-    "tab.vault" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Coffre" } }
-      }
     },
-    "tab.ledger" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ledger" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Journal" } }
-      }
-    },
-    "tab.inflation" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Inflation" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Inflation" } }
-      }
-    },
-    "tab.guild" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Guild" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Guilde" } }
-      }
-    },
+    "Biggest rise:" : {
 
-    "vault.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Today's Vault" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Coffre du jour" } }
-      }
     },
-    "vault.balance" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Remaining Balance" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Solde restant" } }
-      }
-    },
-    "vault.forecast" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Month Forecast" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Prévision du mois" } }
-      }
-    },
-    "vault.dayOf7" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Day %lld of 7" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Jour %lld sur 7" } }
-      }
-    },
-    "vault.diagnostic" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Diagnostic Mode" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Mode diagnostic" } }
-      }
-    },
-    "vault.riskCategories" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Risk Guilds" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Guildes à risque" } }
-      }
-    },
-    "vault.dailyLimit" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Daily Limit" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Limite journalière" } }
-      }
-    },
-    "vault.addExpense" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Log Expense" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Noter une dépense" } }
-      }
-    },
-    "vault.addIncome" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Add Income" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajouter un revenu" } }
-      }
-    },
-    "vault.quickAdd" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Quick Add" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Ajout rapide" } }
-      }
-    },
-    "vault.xpEarned" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "+%lld XP earned!" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "+%lld XP gagnés !" } }
-      }
-    },
-    "vault.streak" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld day streak 🔥" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Série de %lld jours 🔥" } }
-      }
-    },
-    "vault.emptyState" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Log your first expense to unlock the forecast" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Notez votre première dépense pour débloquer la prévision" } }
-      }
-    },
+    "Bill Name" : {
 
-    "vault.scenario.current" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Current Pace" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rythme actuel" } }
-      }
     },
-    "vault.scenario.optimistic" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Optimistic" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Optimiste" } }
-      }
-    },
-    "vault.scenario.pessimistic" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Pessimistic" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Pessimiste" } }
-      }
-    },
-    "vault.zeroDate" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Funds reach zero: %@" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Fonds à zéro : %@" } }
-      }
-    },
-    "vault.daysLeft" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%lld days left" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%lld jours restants" } }
-      }
-    },
+    "Bonus, gift, refund…" : {
 
-    "ledger.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Ledger" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Journal" } }
-      }
     },
-    "ledger.search" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Search transactions…" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rechercher…" } }
-      }
-    },
-    "ledger.filter" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Filter" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Filtrer" } }
-      }
-    },
-    "ledger.edit" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Edit" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Modifier" } }
-      }
-    },
-    "ledger.delete" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer" } }
-      }
-    },
-    "ledger.empty" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "No coin flows recorded yet.\nStart logging to fill your ledger." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Aucune opération enregistrée.\nCommencez à noter pour remplir votre journal." } }
-      }
-    },
-    "ledger.dayTotal" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Day total" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Total du jour" } }
-      }
-    },
-    "ledger.undo" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Undo" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuler" } }
-      }
-    },
+    "Budget First" : {
 
-    "inflation.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Inflation Radar" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Radar d'inflation" } }
-      }
     },
-    "inflation.addItem" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Track New Item" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivre un article" } }
-      }
-    },
-    "inflation.addPrice" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Log Price" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Noter le prix" } }
-      }
-    },
-    "inflation.itemName" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Product name" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nom du produit" } }
-      }
-    },
-    "inflation.storeName" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Store name" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nom du magasin" } }
-      }
-    },
-    "inflation.unit" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Unit (e.g. 1L, 500g)" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Unité (ex. 1L, 500g)" } }
-      }
-    },
-    "inflation.priceChange" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "%@ change" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "%@ de variation" } }
-      }
-    },
-    "inflation.firstPrice" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "First recorded" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Premier relevé" } }
-      }
-    },
-    "inflation.latestPrice" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Latest price" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Dernier prix" } }
-      }
-    },
-    "inflation.empty" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Track a product to see how prices evolve.\nBuy the same item, log the price, compare." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Suivez un produit pour voir l'évolution des prix.\nAchetez le même article, notez le prix, comparez." } }
-      }
-    },
-    "inflation.history" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Price History" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Historique des prix" } }
-      }
-    },
+    "Cancel" : {
 
-    "guild.title" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Guild Hall" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Salle de guilde" } }
-      }
     },
-    "guild.avatar" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Choose Avatar" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Choisir un avatar" } }
-      }
-    },
-    "guild.alias" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Guardian Name" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Nom du gardien" } }
-      }
-    },
-    "guild.stats" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault Statistics" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Statistiques du coffre" } }
-      }
-    },
-    "guild.stats.totalLogged" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total Entries Logged" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Total d'entrées" } }
-      }
-    },
-    "guild.stats.longestStreak" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Longest Streak" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Plus longue série" } }
-      }
-    },
-    "guild.stats.topGuild" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Top Spending Guild" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Guilde la plus dépensière" } }
-      }
-    },
-    "guild.share" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Share Progress" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Partager la progression" } }
-      }
-    },
-    "guild.export" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Export Report" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Exporter le rapport" } }
-      }
-    },
-    "guild.categories" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Manage Guilds" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Gérer les guildes" } }
-      }
-    },
-    "guild.mandatoryBills" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Recurring Tithes" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Charges récurrentes" } }
-      }
-    },
-    "guild.privacy" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Privacy Shield" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Bouclier de confidentialité" } }
-      }
-    },
-    "guild.hideAmounts" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Hide Treasure Values" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Masquer les montants" } }
-      }
-    },
-    "guild.shieldSwitcher" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shield in App Switcher" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Masquer dans le sélecteur" } }
-      }
-    },
-    "guild.resetAll" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Erase All Data" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Effacer toutes les données" } }
-      }
-    },
-    "guild.resetConfirm" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "This will permanently delete all vault data. This action cannot be undone." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Cela supprimera définitivement toutes les données. Cette action est irréversible." } }
-      }
-    },
-    "guild.guardianRank" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Guardian Rank" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Rang de gardien" } }
-      }
-    },
-    "guild.xpTotal" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Total XP" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "XP total" } }
-      }
-    },
+    "Category" : {
 
-    "expense.amount" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Amount" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Montant" } }
-      }
     },
-    "expense.category" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Category" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Catégorie" } }
-      }
-    },
-    "expense.note" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Note (optional)" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Note (facultatif)" } }
-      }
-    },
-    "expense.save" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Seal It" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Enregistrer" } }
-      }
-    },
-    "expense.cancel" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuler" } }
-      }
-    },
+    "Category Name" : {
 
-    "category.food" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Food" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Alimentation" } }
-      }
-    },
-    "category.transport" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Transport" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Transport" } }
-      }
-    },
-    "category.home" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Home" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Logement" } }
-      }
-    },
-    "category.utilities" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Utilities" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Services" } }
-      }
-    },
-    "category.subscriptions" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Subscriptions" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Abonnements" } }
-      }
-    },
-    "category.health" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Health" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Santé" } }
-      }
     },
     "category.entertainment" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Entertainment" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Loisirs" } }
-      }
-    },
-    "category.shopping" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Shopping" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Achats" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entertainment"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loisirs"
+          }
+        }
       }
     },
     "category.family" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Family" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Famille" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Family"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Famille"
+          }
+        }
+      }
+    },
+    "category.food" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Food"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alimentation"
+          }
+        }
+      }
+    },
+    "category.health" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Health"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Santé"
+          }
+        }
+      }
+    },
+    "category.home" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logement"
+          }
+        }
       }
     },
     "category.other" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Other" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Autre" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autre"
+          }
+        }
       }
     },
-
-    "common.save" : {
+    "category.shopping" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Save" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Enregistrer" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shopping"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Achats"
+          }
+        }
       }
+    },
+    "category.subscriptions" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subscriptions"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abonnements"
+          }
+        }
+      }
+    },
+    "category.transport" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transport"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transport"
+          }
+        }
+      }
+    },
+    "category.utilities" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilities"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Services"
+          }
+        }
+      }
+    },
+    "Choose Export Format" : {
+
+    },
+    "Choose Risk Guilds" : {
+
+    },
+    "Coffee, groceries…" : {
+
     },
     "common.cancel" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cancel" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Annuler" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        }
       }
     },
-    "common.done" : {
+    "common.confirm" : {
+      "extractionState" : "stale",
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Done" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Terminé" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmer"
+          }
+        }
       }
     },
     "common.delete" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Delete" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Supprimer" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        }
       }
     },
-    "common.confirm" : {
+    "common.done" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Confirm" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Confirmer" } }
-      }
-    },
-    "common.retry" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Retry" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Réessayer" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
+        }
       }
     },
     "common.error" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Something went wrong. Please try again." } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Une erreur est survenue. Veuillez réessayer." } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something went wrong. Please try again."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une erreur est survenue. Veuillez réessayer."
+          }
+        }
       }
     },
+    "common.retry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retry"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réessayer"
+          }
+        }
+      }
+    },
+    "common.save" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer"
+          }
+        }
+      }
+    },
+    "Daily budget" : {
 
-    "risk.normal" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "On Track" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "En bonne voie" } }
-      }
     },
-    "risk.attention" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Caution" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Attention" } }
-      }
-    },
-    "risk.high" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "High Risk" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Risque élevé" } }
-      }
-    },
+    "Danger Zone" : {
 
+    },
+    "Data & Sharing" : {
+
+    },
+    "Date" : {
+
+    },
+    "Day" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Delete Category?" : {
+
+    },
+    "Due day %d" : {
+
+    },
+    "Due Day of Month" : {
+
+    },
+    "e.g. 3000" : {
+
+    },
+    "e.g. Netflix, Rent, Insurance" : {
+
+    },
+    "e.g. Pets, Education, Travel" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit Bill" : {
+
+    },
+    "End Date" : {
+
+    },
+    "Enforced" : {
+
+    },
+    "Enter your income and period to start tracking." : {
+
+    },
+    "Entry removed" : {
+
+    },
+    "expense.amount" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montant"
+          }
+        }
+      }
+    },
+    "expense.cancel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        }
+      }
+    },
+    "expense.category" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Category"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catégorie"
+          }
+        }
+      }
+    },
+    "expense.note" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (optional)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (facultatif)"
+          }
+        }
+      }
+    },
+    "expense.save" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seal It"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer"
+          }
+        }
+      }
+    },
+    "Export Now" : {
+
+    },
+    "From" : {
+
+    },
     "gamification.rank.apprentice" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Apprentice" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Apprenti" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apprentice"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apprenti"
+          }
+        }
       }
     },
     "gamification.rank.keeper" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Keeper" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Gardien" } }
-      }
-    },
-    "gamification.rank.treasurer" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Treasurer" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Trésorier" } }
-      }
-    },
-    "gamification.rank.vaultMaster" : {
-      "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault Master" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Maître du coffre" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keeper"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gardien"
+          }
+        }
       }
     },
     "gamification.rank.sovereign" : {
       "localizations" : {
-        "en" : { "stringUnit" : { "state" : "translated", "value" : "Sovereign" } },
-        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Souverain" } }
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sovereign"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Souverain"
+          }
+        }
       }
+    },
+    "gamification.rank.treasurer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treasurer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trésorier"
+          }
+        }
+      }
+    },
+    "gamification.rank.vaultMaster" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vault Master"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maître du coffre"
+          }
+        }
+      }
+    },
+    "Guardian" : {
+
+    },
+    "guild.alias" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardian Name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du gardien"
+          }
+        }
+      }
+    },
+    "guild.avatar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Avatar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir un avatar"
+          }
+        }
+      }
+    },
+    "guild.categories" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manage Guilds"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gérer les guildes"
+          }
+        }
+      }
+    },
+    "guild.export" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export Report"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exporter le rapport"
+          }
+        }
+      }
+    },
+    "guild.guardianRank" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardian Rank"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rang de gardien"
+          }
+        }
+      }
+    },
+    "guild.hideAmounts" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide Treasure Values"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer les montants"
+          }
+        }
+      }
+    },
+    "guild.mandatoryBills" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recurring Tithes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charges récurrentes"
+          }
+        }
+      }
+    },
+    "guild.privacy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Shield"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bouclier de confidentialité"
+          }
+        }
+      }
+    },
+    "guild.resetAll" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase All Data"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer toutes les données"
+          }
+        }
+      }
+    },
+    "guild.resetConfirm" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This will permanently delete all vault data. This action cannot be undone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cela supprimera définitivement toutes les données. Cette action est irréversible."
+          }
+        }
+      }
+    },
+    "guild.share" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share Progress"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager la progression"
+          }
+        }
+      }
+    },
+    "guild.shieldSwitcher" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shield in App Switcher"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Masquer dans le sélecteur"
+          }
+        }
+      }
+    },
+    "guild.stats" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vault Statistics"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statistiques du coffre"
+          }
+        }
+      }
+    },
+    "guild.stats.longestStreak" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longest Streak"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus longue série"
+          }
+        }
+      }
+    },
+    "guild.stats.topGuild" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top Spending Guild"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guilde la plus dépensière"
+          }
+        }
+      }
+    },
+    "guild.stats.totalLogged" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total Entries Logged"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total d'entrées"
+          }
+        }
+      }
+    },
+    "guild.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guild Hall"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salle de guilde"
+          }
+        }
+      }
+    },
+    "guild.xpTotal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total XP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XP total"
+          }
+        }
+      }
+    },
+    "Hide Values" : {
+
+    },
+    "How Do You Spend?" : {
+
+    },
+    "Icon" : {
+
+    },
+    "Income Amount" : {
+
+    },
+    "income.amount" : {
+      "comment" : "Amount",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amount"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montant"
+          }
+        }
+      }
+    },
+    "income.note" : {
+      "comment" : "Note (bonus, gift, refund…)",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (bonus, gift, refund…)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Note (bonus, cadeau, remboursement…)"
+          }
+        }
+      }
+    },
+    "income.title" : {
+      "comment" : "Add Income",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Income"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un revenu"
+          }
+        }
+      }
+    },
+    "inflation.addItem" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track New Item"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivre un article"
+          }
+        }
+      }
+    },
+    "inflation.addPrice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log Price"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter le prix"
+          }
+        }
+      }
+    },
+    "inflation.deleteConfirmMessage" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All price history for this product will be permanently deleted."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tout l'historique des prix de ce produit sera définitivement supprimé."
+          }
+        }
+      }
+    },
+    "inflation.deleteConfirmTitle" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this item?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer cet article ?"
+          }
+        }
+      }
+    },
+    "inflation.empty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track a product to see how prices evolve.\nBuy the same item, log the price, compare."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez un produit pour voir l'évolution des prix.\nAchetez le même article, notez le prix, comparez."
+          }
+        }
+      }
+    },
+    "inflation.firstPrice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First recorded"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premier relevé"
+          }
+        }
+      }
+    },
+    "inflation.history" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Price History"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Historique des prix"
+          }
+        }
+      }
+    },
+    "inflation.itemName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du produit"
+          }
+        }
+      }
+    },
+    "inflation.latestPrice" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latest price"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernier prix"
+          }
+        }
+      }
+    },
+    "inflation.priceChange" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ change"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ de variation"
+          }
+        }
+      }
+    },
+    "inflation.storeName" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom du magasin"
+          }
+        }
+      }
+    },
+    "inflation.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inflation Radar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radar d'inflation"
+          }
+        }
+      }
+    },
+    "inflation.unit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unit (e.g. 1L, 500g)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité (ex. 1L, 500g)"
+          }
+        }
+      }
+    },
+    "Keep Balance" : {
+
+    },
+    "Keep logging daily to grow your streak!" : {
+
+    },
+    "ledger.dayTotal" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day total"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total du jour"
+          }
+        }
+      }
+    },
+    "ledger.delete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        }
+      }
+    },
+    "ledger.edit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier"
+          }
+        }
+      }
+    },
+    "ledger.empty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No coin flows recorded yet.\nStart logging to fill your ledger."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune opération enregistrée.\nCommencez à noter pour remplir votre journal."
+          }
+        }
+      }
+    },
+    "ledger.filter" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrer"
+          }
+        }
+      }
+    },
+    "ledger.search" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search transactions…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher…"
+          }
+        }
+      }
+    },
+    "ledger.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledger"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal"
+          }
+        }
+      }
+    },
+    "ledger.undo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
+        }
+      }
+    },
+    "loading.subtitle" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting every coin"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque pièce compte"
+          }
+        }
+      }
+    },
+    "loading.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forging your vault…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Préparation du coffre…"
+          }
+        }
+      }
+    },
+    "Milk · 1L" : {
+
+    },
+    "New Bill" : {
+
+    },
+    "New Category" : {
+
+    },
+    "Next: %@ at %lld XP" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Next: %1$@ at %2$lld XP"
+          }
+        }
+      }
+    },
+    "No mandatory bills yet.\nTap + to add one." : {
+
+    },
+    "No price history yet.\nLog your first price!" : {
+
+    },
+    "Note…" : {
+
+    },
+    "Obliterate" : {
+
+    },
+    "Obliterate Vault?" : {
+
+    },
+    "of %@" : {
+
+    },
+    "onboarding.diagnostic.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log expenses for one week.\nWe'll forecast if your budget survives the month."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notez vos dépenses pendant une semaine.\nNous prédirons si votre budget tiendra le mois."
+          }
+        }
+      }
+    },
+    "onboarding.diagnostic.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7-Day Diagnostic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostic de 7 jours"
+          }
+        }
+      }
+    },
+    "onboarding.gamification.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Earn XP for logging expenses.\nBuild streaks and unlock guardian ranks."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gagnez de l'XP en notant vos dépenses.\nConstruisez des séries et débloquez des rangs."
+          }
+        }
+      }
+    },
+    "onboarding.gamification.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level Up Your Finances"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Montez en niveau"
+          }
+        }
+      }
+    },
+    "onboarding.inflation.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track the same product over time.\nSee how prices really change at your store."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivez le même produit au fil du temps.\nVoyez comment les prix changent dans votre magasin."
+          }
+        }
+      }
+    },
+    "onboarding.inflation.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inflation Radar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Radar d'inflation"
+          }
+        }
+      }
+    },
+    "onboarding.next" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suivant"
+          }
+        }
+      }
+    },
+    "onboarding.skip" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passer"
+          }
+        }
+      }
+    },
+    "onboarding.start" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the Vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrer dans le coffre"
+          }
+        }
+      }
+    },
+    "onboarding.welcome.body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your financial journey starts here.\nTrack spending, spot risks, and keep balance."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre parcours financier commence ici.\nSuivez vos dépenses, repérez les risques, gardez l'équilibre."
+          }
+        }
+      }
+    },
+    "onboarding.welcome.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome, Guardian"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bienvenue, Gardien"
+          }
+        }
+      }
+    },
+    "per day to stay on track" : {
+
+    },
+    "Period" : {
+
+    },
+    "Period ends on the last day of the calendar month" : {
+
+    },
+    "Permanently delete all vault data" : {
+
+    },
+    "Pick 2–5 categories that tend to drain your budget.\nWe'll watch them closely." : {
+
+    },
+    "Price" : {
+
+    },
+    "Purchase Date" : {
+
+    },
+    "Refresh" : {
+
+    },
+    "Reset" : {
+
+    },
+    "risk.attention" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caution"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attention"
+          }
+        }
+      }
+    },
+    "risk.high" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "High Risk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risque élevé"
+          }
+        }
+      }
+    },
+    "risk.normal" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On Track"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En bonne voie"
+          }
+        }
+      }
+    },
+    "Scenario" : {
+
+    },
+    "Search products…" : {
+
+    },
+    "See All" : {
+
+    },
+    "Set Date" : {
+
+    },
+    "Set Up Your Vault" : {
+
+    },
+    "Show Values" : {
+
+    },
+    "Spent: %@" : {
+
+    },
+    "Start Date" : {
+
+    },
+    "tab.guild" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guild"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guilde"
+          }
+        }
+      }
+    },
+    "tab.inflation" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inflation"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inflation"
+          }
+        }
+      }
+    },
+    "tab.ledger" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ledger"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Journal"
+          }
+        }
+      }
+    },
+    "tab.vault" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffre"
+          }
+        }
+      }
+    },
+    "Tap \"Enter the Vault\" to begin your quest." : {
+
+    },
+    "This category will be removed. Its transactions will appear as Uncategorized." : {
+
+    },
+    "This will permanently delete ALL your data including transactions, categories, bills, and inflation tracking. This cannot be undone." : {
+
+    },
+    "To" : {
+
+    },
+    "Until End of Month" : {
+
+    },
+    "Vault Preview" : {
+
+    },
+    "Vault Protected" : {
+
+    },
+    "Vault Statistics" : {
+
+    },
+    "vault.addExpense" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log Expense"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noter une dépense"
+          }
+        }
+      }
+    },
+    "vault.addIncome" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Income"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter un revenu"
+          }
+        }
+      }
+    },
+    "vault.balance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remaining Balance"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solde restant"
+          }
+        }
+      }
+    },
+    "vault.dailyLimit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily Limit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limite journalière"
+          }
+        }
+      }
+    },
+    "vault.dayOf7" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day %lld of 7"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jour %lld sur 7"
+          }
+        }
+      }
+    },
+    "vault.daysLeft" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld days left"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld jours restants"
+          }
+        }
+      }
+    },
+    "vault.diagnostic" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diagnostic Mode"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode diagnostic"
+          }
+        }
+      }
+    },
+    "vault.emptyState" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log your first expense to unlock the forecast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notez votre première dépense pour débloquer la prévision"
+          }
+        }
+      }
+    },
+    "vault.forecast" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Month Forecast"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévision du mois"
+          }
+        }
+      }
+    },
+    "vault.quickAdd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Add"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajout rapide"
+          }
+        }
+      }
+    },
+    "vault.riskCategories" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Risk Guilds"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guildes à risque"
+          }
+        }
+      }
+    },
+    "vault.scenario.current" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Pace"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rythme actuel"
+          }
+        }
+      }
+    },
+    "vault.scenario.optimistic" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optimistic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optimiste"
+          }
+        }
+      }
+    },
+    "vault.scenario.pessimistic" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pessimistic"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pessimiste"
+          }
+        }
+      }
+    },
+    "vault.streak" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld day streak 🔥"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Série de %lld jours 🔥"
+          }
+        }
+      }
+    },
+    "vault.title" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's Vault"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffre du jour"
+          }
+        }
+      }
+    },
+    "vault.xpEarned" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld XP earned!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld XP gagnés !"
+          }
+        }
+      }
+    },
+    "vault.zeroDate" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Funds reach zero: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonds à zéro : %@"
+          }
+        }
+      }
+    },
+    "Your Inflation Overview" : {
+
+    },
+    "Your Vault Is Ready" : {
+
     }
   },
   "version" : "1.0"

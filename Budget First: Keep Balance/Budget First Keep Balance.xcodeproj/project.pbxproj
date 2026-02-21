@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		3EBF88C32F47A0AF004BB27C /* Budget First: Keep Balance.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Budget First: Keep Balance.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3EBF88C32F47A0AF004BB27C /* Budget First Keep Balance.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Budget First Keep Balance.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -40,7 +40,7 @@
 		3EBF88C42F47A0AF004BB27C /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				3EBF88C32F47A0AF004BB27C /* Budget First: Keep Balance.app */,
+				3EBF88C32F47A0AF004BB27C /* Budget First Keep Balance.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -48,9 +48,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		3EBF88C22F47A0AF004BB27C /* Budget First: Keep Balance */ = {
+		3EBF88C22F47A0AF004BB27C /* Budget First Keep Balance */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 3EBF88CE2F47A0B0004BB27C /* Build configuration list for PBXNativeTarget "Budget First: Keep Balance" */;
+			buildConfigurationList = 3EBF88CE2F47A0B0004BB27C /* Build configuration list for PBXNativeTarget "Budget First Keep Balance" */;
 			buildPhases = (
 				3EBF88BF2F47A0AF004BB27C /* Sources */,
 				3EBF88C02F47A0AF004BB27C /* Frameworks */,
@@ -63,11 +63,11 @@
 			fileSystemSynchronizedGroups = (
 				3EBF88C52F47A0AF004BB27C /* Budget First: Keep Balance */,
 			);
-			name = "Budget First: Keep Balance";
+			name = "Budget First Keep Balance";
 			packageProductDependencies = (
 			);
 			productName = "Budget First: Keep Balance";
-			productReference = 3EBF88C32F47A0AF004BB27C /* Budget First: Keep Balance.app */;
+			productReference = 3EBF88C32F47A0AF004BB27C /* Budget First Keep Balance.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -85,7 +85,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 3EBF88BE2F47A0AF004BB27C /* Build configuration list for PBXProject "Budget First: Keep Balance" */;
+			buildConfigurationList = 3EBF88BE2F47A0AF004BB27C /* Build configuration list for PBXProject "Budget First Keep Balance" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -99,7 +99,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				3EBF88C22F47A0AF004BB27C /* Budget First: Keep Balance */,
+				3EBF88C22F47A0AF004BB27C /* Budget First Keep Balance */,
 			);
 		};
 /* End PBXProject section */
@@ -323,7 +323,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		3EBF88BE2F47A0AF004BB27C /* Build configuration list for PBXProject "Budget First: Keep Balance" */ = {
+		3EBF88BE2F47A0AF004BB27C /* Build configuration list for PBXProject "Budget First Keep Balance" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				3EBF88CC2F47A0B0004BB27C /* Debug */,
@@ -332,7 +332,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		3EBF88CE2F47A0B0004BB27C /* Build configuration list for PBXNativeTarget "Budget First: Keep Balance" */ = {
+		3EBF88CE2F47A0B0004BB27C /* Build configuration list for PBXNativeTarget "Budget First Keep Balance" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				3EBF88CF2F47A0B0004BB27C /* Debug */,

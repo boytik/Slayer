@@ -7,21 +7,12 @@
 
 ## 1. Критические доработки (Technical Debt)
 
-### 🔴 1.1 Миграция Core Data
 
-Текущая реализация создаёт модель программно, но не содержит механизма миграций. При любом изменении схемы (добавление поля, изменение типа) приложение крашнется у пользователей.
-
-- Добавить `NSManagedObjectModel` versioning
-- Реализовать lightweight migration policy
-- Написать unit-тесты на миграцию со старой схемы на новую
-- Рассмотреть обёртку `NSPersistentContainer` с `NSPersistentStoreDescription`
 
 ### 🔴 1.2 Безопасность данных
 
 - Зашифровать Core Data store через `NSPersistentStoreFileProtectionKey`
-- Добавить Face ID / Touch ID аутентификацию при запуске (опционально в настройках)
 - Защитить экспортируемые файлы (предупреждение пользователю)
-- Secure Enclave для хранения чувствительных данных (если добавятся пароли / API ключи)
 
 ### 🔴 1.3 Error Handling
 
@@ -31,15 +22,6 @@
 - Добавить единый `ErrorReporter` сервис
 - Показывать пользователю понятные тосты при ошибках сохранения
 - Добавить Crashlytics или аналог для production-мониторинга
-
-### 🔴 1.4 Тестирование
-
-Проект полностью без тестов.
-
-- Unit-тесты для ViewModel-ов (forecast engine, risk evaluation, XP calculation)
-- Unit-тесты для Core Data операций (CRUD, миграции)
-- Snapshot-тесты для ключевых экранов (dashboard, ledger, onboarding)
-- UI-тесты для критических флоу (онбординг → добавление расхода → просмотр баланса)
 
 ---
 
@@ -100,7 +82,6 @@ Entity `VaultChronicle` создана, но не используется:
 
 - Добавить `.accessibilityLabel` и `.accessibilityHint` ко всем интерактивным элементам
 - Поддержка Dynamic Type (сейчас все шрифты фиксированные)
-- Тестирование с VoiceOver
 - Поддержка `reduceMotion` — отключение анимаций для пользователей с настройкой
 
 ### 🟡 3.2 Тактильная обратная связь (Haptics)
@@ -119,13 +100,7 @@ Entity `VaultChronicle` создана, но не используется:
 - Анимированный tutorial при первом добавлении расхода (coach marks)
 - Возможность пересмотреть онбординг из настроек
 
-### 🟢 3.4 Темы оформления
 
-Сейчас только тёмная тема. Добавить:
-
-- Светлую тему (инвертированная палитра)
-- Автоматическое переключение по системной настройке
-- Опциональные акцентные цвета (кроме золота: серебро, бронза, платина)
 
 ### 🟢 3.5 Анимации и микро-взаимодействия
 
@@ -135,23 +110,9 @@ Entity `VaultChronicle` создана, но не используется:
 - Плавная анимация изменения баланса (counting animation)
 - Pull-to-refresh на всех экранах
 
-### 🟢 3.6 iPad адаптация
 
-- `NavigationSplitView` для iPad (sidebar + detail)
-- Адаптивная сетка на Inflation Radar
-- Поддержка multitasking (Split View, Slide Over)
-
----
 
 ## 4. Новые фичи
-
-### 🟡 4.1 Виджеты (WidgetKit)
-
-- **Small Widget**: Текущий баланс + дневной лимит
-- **Medium Widget**: Баланс + top-3 расхода за сегодня + streak
-- **Large Widget**: Баланс + мини-график дневных трат за неделю
-- **Lock Screen Widget**: Баланс одной цифрой + дней осталось
-- **Interactive Widget** (iOS 17+): Быстрое добавление расхода
 
 ### 🟡 4.2 Push-уведомления
 
@@ -172,33 +133,17 @@ Entity `VaultChronicle` создана, но не используется:
 - **Comparison**: Текущий период vs прошлый
 - Отдельный экран "Analytics" или под-экран в Vault
 
-### 🟡 4.4 Apple Watch App
 
-- Компактный виджет: баланс + дневной лимит
-- Quick action: добавить расход (сумма + категория из 4 избранных)
-- Complication для watch face: баланс
-- Синхронизация через WatchConnectivity
-
-### 🟢 4.5 Shortcuts / Siri
-
-- Siri Shortcut: "Запиши расход 500 на еду"
-- Shortcuts app: автоматизации (при геолокации магазина → предложить записать расход)
-- App Intents (iOS 16+): интеграция с Shortcuts app
-- Spotlight indexing: поиск транзакций через системный поиск
 
 ### 🟢 4.6 iCloud Sync
 
-- CloudKit для синхронизации между устройствами
-- `NSPersistentCloudKitContainer` вместо обычного контейнера
 - Обработка merge-конфликтов
-- Индикатор синхронизации в настройках
 - Оффлайн-режим с последующей синхронизацией
 
 ### 🟢 4.7 Импорт данных
 
 - Импорт из CSV (обратная совместимость с экспортом)
 - Импорт банковской выписки (парсинг CSV от популярных банков)
-- Фото чека → OCR → автоматическое создание расхода (Vision framework)
 - Clipboard detection: скопированная сумма → предложение записать расход
 
 ### 🔵 4.8 Бюджетирование по категориям
@@ -210,20 +155,6 @@ Entity `VaultChronicle` создана, но не используется:
 - Уведомление при превышении лимита категории
 - Перенос неизрасходованного лимита в следующий период (опционально)
 
-### 🔵 4.9 Совместный бюджет (Shared Vault)
-
-- Приглашение партнёра по ссылке
-- Общий Epoch с двумя income sources
-- Разные роли (admin / viewer)
-- Лог изменений: кто что добавил
-- CloudKit Sharing
-
-### 🔵 4.10 AI-подсказки
-
-- Анализ паттернов трат: "Вы тратите на 40% больше по пятницам"
-- Предсказание расходов на основе истории
-- Персональные рекомендации: "Если сократите еду на 10%, сэкономите X к концу месяца"
-- Аномалии: "Необычно большой расход в категории Entertainment"
 
 ---
 
@@ -232,15 +163,8 @@ Entity `VaultChronicle` создана, но не используется:
 ### 🟡 5.1 Продвинутая аналитика
 
 - Расчёт персональной инфляции (взвешенный средний по всем товарам)
-- Сравнение с официальным CPI (Consumer Price Index) через API
 - Прогноз цен на основе тренда (линейная экстраполяция)
 - Сезонность: "Этот товар обычно дешевле в январе"
-
-### 🟢 5.2 Сканирование чека
-
-- Камера → OCR → распознание товара и цены
-- Автоматическое добавление PriceStamp
-- Хранение фото чека как attachment к PriceStamp
 
 ### 🟢 5.3 Уведомления по ценам
 
@@ -318,14 +242,7 @@ Core Data запросы дублируются между ViewModels.
 - `@MainActor` для ViewModel
 - Structured Concurrency вместо completion handlers
 
-### 🟢 7.4 Modularization
 
-При росте проекта разбить на Swift Packages:
-
-- `BudgetCore` — Core Data модели, repository, бизнес-логика
-- `BudgetUI` — переиспользуемые компоненты (VaultPalette, карточки, chip-ы)
-- `BudgetFeatures` — экраны (Dashboard, Ledger, Inflation, Guild)
-- `BudgetWidgets` — WidgetKit extension
 
 ### 🟢 7.5 Performance
 
@@ -341,7 +258,6 @@ Core Data запросы дублируются между ViewModels.
 ### 🟡 8.1 Новые языки
 
 - 🇩🇪 Немецкий (DE)
-- 🇷🇺 Русский (RU)
 - 🇪🇸 Испанский (ES)
 - 🇵🇹 Португальский (PT)
 - 🇯🇵 Японский (JA)
@@ -360,103 +276,3 @@ Core Data запросы дублируются между ViewModels.
 - RTL поддержка (арабский, иврит)
 
 ---
-
-## 9. Монетизация (если планируется)
-
-### 🔵 9.1 Freemium модель
-
-| Free | Pro |
-|------|-----|
-| 1 период | Неограниченное кол-во периодов |
-| 5 категорий | 30+ категорий |
-| Базовый прогноз | 3 сценария прогноза + zero date |
-| CSV export | CSV + JSON export |
-| — | Inflation Radar |
-| — | Виджеты |
-| — | iCloud Sync |
-| — | Кастомные темы |
-
-### 🔵 9.2 Подписка
-
-- Monthly: $1.99
-- Yearly: $14.99 (скидка ~37%)
-- Lifetime: $29.99
-- Использовать StoreKit 2
-
----
-
-## 10. App Store — подготовка к релизу
-
-### 🔴 10.1 Обязательные элементы
-
-- [ ] App Icon (1024x1024, все размеры)
-- [ ] Launch Screen (LaunchScreen.storyboard или Info.plist)
-- [ ] Privacy Policy URL
-- [ ] App Store Screenshots (6.7", 6.5", 5.5" minimum)
-- [ ] App Store Description (EN, FR)
-- [ ] Keywords для ASO
-- [ ] App Category: Finance
-- [ ] Age Rating: 4+
-- [ ] Определить Minimum Deployment Target (iOS 16)
-
-### 🟡 10.2 ASO (App Store Optimization)
-
-- A/B тестирование иконки
-- Localized screenshots (EN, FR + будущие языки)
-- Ключевые слова: budget tracker, expense manager, financial literacy, gamified finance
-- Promo text для сезонных акцентов
-- App Preview Video (15-30 сек)
-
-### 🟡 10.3 Analytics
-
-- Интеграция Firebase Analytics или TelemetryDeck (privacy-friendly)
-- Ключевые события: onboarding_complete, expense_added, period_complete, rank_up
-- Retention метрики: D1, D7, D30
-- Funnel: install → onboarding → first expense → day 7
-
----
-
-## Приоритетный план разработки
-
-### Phase 1 — MVP Polish (2-3 недели)
-
-1. Error handling и логирование
-2. Epoch transition (создание нового периода)
-3. Income entry sheet
-4. RecurringTithe автоматизация
-5. Выбор валюты
-6. Accessibility basics
-7. Unit-тесты для core logic
-
-### Phase 2 — Engagement (2-3 недели)
-
-1. Push-уведомления
-2. Ачивки (10 штук)
-3. Графики (Swift Charts — pie + bar + line)
-4. Daily Tally + виджет "Сегодня"
-5. Haptics
-6. Coach marks для первого использования
-
-### Phase 3 — Platform (3-4 недели)
-
-1. WidgetKit (3 размера)
-2. Apple Watch companion
-3. iCloud Sync
-4. Siri Shortcuts
-5. iPad адаптация
-6. Дополнительные языки (DE, RU, ES)
-
-### Phase 4 — Growth (ongoing)
-
-1. AI-подсказки
-2. OCR чеков
-3. Совместный бюджет
-4. Бюджетирование по категориям
-5. Монетизация
-6. App Store launch
-
----
-
-*Документ создан: Февраль 2026*
-*Проект: Budget First: Keep Balance*
-*Версия плана: 1.0*

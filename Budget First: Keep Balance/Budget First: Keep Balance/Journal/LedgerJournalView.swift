@@ -61,7 +61,9 @@ struct LedgerJournalView: View {
         }
         .navigationTitle(NSLocalizedString("ledger.title", comment: ""))
         .navigationBarTitleDisplayMode(.large)
-        .sheet(isPresented: $scribe.isFilterSheetOpen) {
+        .sheet(isPresented: $scribe.isFilterSheetOpen, onDismiss: {
+            scribe.summonLedger()
+        }) {
             LedgerFilterSheet(scribe: scribe)
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
@@ -192,31 +194,25 @@ private struct LedgerStatsStrip: View {
     @ObservedObject var scribe: LedgerJournalViewModel
     
     var body: some View {
-        HStack(spacing: 0) {
+        HStack(spacing: 12) {
             StatMiniPill(
                 icon: "list.bullet",
                 value: "\(scribe.totalVisibleEntries)",
                 label: "entries"
             )
-            
-            Spacer()
-            
             StatMiniPill(
                 icon: "calendar",
                 value: "\(scribe.activeDaysCount)",
                 label: "days"
             )
-            
-            Spacer()
-            
             StatMiniPill(
                 icon: "chart.bar.fill",
                 value: scribe.formatTreasure(scribe.averageDailySpend),
                 label: "avg/day"
             )
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
         .background(
             RoundedRectangle(cornerRadius: 12)
                 .fill(Color.ironSafe)
@@ -234,22 +230,27 @@ private struct StatMiniPill: View {
     let label: String
     
     var body: some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 8) {
             Image(systemName: icon)
-                .font(.system(size: 11))
+                .font(.system(size: 16))
                 .foregroundColor(.sovereignGold)
             
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(value)
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 
                 Text(label)
-                    .font(.system(size: 10, weight: .regular, design: .rounded))
-                    .foregroundColor(.pewterNote)
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
+                    .foregroundColor(.silverScript)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -396,6 +397,13 @@ private struct LedgerFilterSheet: View {
     @ObservedObject var scribe: LedgerJournalViewModel
     @Environment(\.dismiss) private var dismiss
     
+    @State private var localConfig: LedgerFilterConfig
+    
+    init(scribe: LedgerJournalViewModel) {
+        self.scribe = scribe
+        _localConfig = State(initialValue: scribe.filterConfig)
+    }
+    
     var body: some View {
         NavigationView {
             ZStack {
@@ -405,27 +413,23 @@ private struct LedgerFilterSheet: View {
                     VStack(spacing: 24) {
                         Spacer().frame(height: 8)
                         
-                        // Flow kind filter
                         FilterSectionCard(title: "Transaction Type", icon: "arrow.left.arrow.right") {
-                            FlowKindToggleGroup(config: $scribe.filterConfig)
+                            FlowKindToggleGroup(config: $localConfig)
                         }
                         
-                        // Guild filter
                         FilterSectionCard(title: "Category", icon: "folder.fill") {
                             GuildFilterGrid(
                                 guilds: scribe.availableGuilds,
-                                selectedIDs: $scribe.filterConfig.selectedGuildIDs
+                                selectedIDs: $localConfig.selectedGuildIDs
                             )
                         }
                         
-                        // Date range
                         FilterSectionCard(title: "Date Range", icon: "calendar") {
-                            DateRangeFilter(config: $scribe.filterConfig)
+                            DateRangeFilter(config: $localConfig)
                         }
                         
-                        // Payment channel
                         FilterSectionCard(title: "Payment Method", icon: "creditcard.fill") {
-                            ChannelToggleGroup(config: $scribe.filterConfig)
+                            ChannelToggleGroup(config: $localConfig)
                         }
                         
                         Spacer().frame(height: 40)
@@ -438,18 +442,20 @@ private struct LedgerFilterSheet: View {
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
                     Button("Reset") {
-                        scribe.resetFilters()
+                        localConfig.resetToDefaults()
                     }
+                    .font(.system(size: 16, weight: .medium, design: .rounded))
                     .foregroundColor(.amberAlert)
-                    .opacity(scribe.filterConfig.isDefault ? 0.4 : 1.0)
-                    .disabled(scribe.filterConfig.isDefault)
+                    .opacity(localConfig.isDefault ? 0.4 : 1.0)
+                    .disabled(localConfig.isDefault)
                 }
                 
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(NSLocalizedString("common.done", comment: "")) {
-                        scribe.applyFilters()
+                        scribe.applyFilters(from: localConfig)
+                        dismiss()
                     }
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(.sovereignGold)
                 }
             }
@@ -474,11 +480,11 @@ private struct FilterSectionCard<Content: View>: View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
                 Image(systemName: icon)
-                    .font(.system(size: 14))
+                    .font(.system(size: 17))
                     .foregroundColor(.sovereignGold)
                 
                 Text(title)
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
             }
             
@@ -543,7 +549,7 @@ private struct GuildFilterGrid: View {
         VStack(alignment: .leading, spacing: 8) {
             if !selectedIDs.isEmpty {
                 Text("\(selectedIDs.count) selected")
-                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(.sovereignGold)
             }
             
@@ -575,7 +581,7 @@ private struct DateRangeFilter: View {
         VStack(spacing: 12) {
             HStack {
                 Text("From")
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(.silverScript)
                 
                 Spacer()
@@ -592,6 +598,7 @@ private struct DateRangeFilter: View {
                         config.dateRangeStart = nil
                     } label: {
                         Image(systemName: "xmark.circle.fill")
+                            .font(.system(size: 18))
                             .foregroundColor(.pewterNote)
                     }
                 } else {
@@ -600,14 +607,14 @@ private struct DateRangeFilter: View {
                             byAdding: .day, value: -7, to: Date()
                         )
                     }
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(.sovereignGold)
                 }
             }
             
             HStack {
                 Text("To")
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(.silverScript)
                 
                 Spacer()
@@ -624,13 +631,14 @@ private struct DateRangeFilter: View {
                         config.dateRangeEnd = nil
                     } label: {
                         Image(systemName: "xmark.circle.fill")
+                            .font(.system(size: 18))
                             .foregroundColor(.pewterNote)
                     }
                 } else {
                     Button("Set Date") {
                         config.dateRangeEnd = Date()
                     }
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(.sovereignGold)
                 }
             }
@@ -678,16 +686,16 @@ private struct FilterChipToggle: View {
     
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 5) {
+            HStack(spacing: 6) {
                 Image(systemName: icon)
-                    .font(.system(size: 12))
+                    .font(.system(size: 15))
                 Text(label)
-                    .font(.system(size: 12, weight: .semibold, design: .rounded))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .lineLimit(1)
             }
             .foregroundColor(isActive ? .obsidianVault : .silverScript)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 8)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
             .background(
                 RoundedRectangle(cornerRadius: 8)
                     .fill(isActive ? Color.sovereignGold : Color.steelLedger)

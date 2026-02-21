@@ -83,11 +83,6 @@ struct GuildSettingsView: View {
                 .presentationDetents([.large])
                 .presentationDragIndicator(.visible)
         }
-        .sheet(isPresented: $guildMaster.isTitheEditorOpen) {
-            TitheEditorSheet(guildMaster: guildMaster)
-                .presentationDetents([.medium])
-                .presentationDragIndicator(.visible)
-        }
         .sheet(isPresented: $guildMaster.isExportSheetOpen) {
             ExportFormatSheet(guildMaster: guildMaster)
                 .presentationDetents([.height(280)])
@@ -248,14 +243,17 @@ private struct GuardianProfileCard: View {
 private struct StatsOverviewCard: View {
     @ObservedObject var guildMaster: GuildSettingsViewModel
     
+    private let columns = [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)]
+    
     var body: some View {
         VStack(spacing: 14) {
             HStack {
                 Image(systemName: "chart.bar.xaxis")
+                    .font(.system(size: 18))
                     .foregroundColor(.sovereignGold)
                 
                 Text("Vault Statistics")
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
                 
                 Spacer()
@@ -264,33 +262,32 @@ private struct StatsOverviewCard: View {
                     guildMaster.isStatsSheetOpen = true
                 } label: {
                     Text("See All")
-                        .font(.system(size: 13, weight: .medium, design: .rounded))
+                        .font(.system(size: 15, weight: .medium, design: .rounded))
                         .foregroundColor(.sovereignGold)
                 }
             }
             
-            // Top 3 stats
-            HStack(spacing: 0) {
-                QuickStatPill(
+            // 4 stats in 2x2 grid
+            LazyVGrid(columns: columns, spacing: 12) {
+                StatCard(
                     icon: "list.bullet",
                     value: "\(guildMaster.lifetimeStats.totalEntriesLogged)",
                     label: NSLocalizedString("guild.stats.totalLogged", comment: "")
                 )
-                
-                Spacer()
-                
-                QuickStatPill(
+                StatCard(
                     icon: "flame.fill",
                     value: "\(guildMaster.lifetimeStats.longestStreak)",
                     label: NSLocalizedString("guild.stats.longestStreak", comment: "")
                 )
-                
-                Spacer()
-                
-                QuickStatPill(
+                StatCard(
                     icon: "star.fill",
                     value: guildMaster.lifetimeStats.topGuildName ?? "—",
                     label: NSLocalizedString("guild.stats.topGuild", comment: "")
+                )
+                StatCard(
+                    icon: "calendar",
+                    value: "\(guildMaster.lifetimeStats.totalEpochs)",
+                    label: "Periods Completed"
                 )
             }
         }
@@ -299,30 +296,38 @@ private struct StatsOverviewCard: View {
     }
 }
 
-private struct QuickStatPill: View {
+private struct StatCard: View {
     let icon: String
     let value: String
     let label: String
     
     var body: some View {
-        HStack(spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             Image(systemName: icon)
-                .font(.system(size: 11))
+                .font(.system(size: 20))
                 .foregroundColor(.sovereignGold)
             
-            VStack(alignment: .leading, spacing: 1) {
-                Text(value)
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                    .foregroundColor(.platinumInk)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-                
-                Text(label)
-                    .font(.system(size: 10, weight: .regular, design: .rounded))
-                    .foregroundColor(.pewterNote)
-                    .lineLimit(1)
-            }
+            Text(value)
+                .font(.system(size: 20, weight: .bold, design: .rounded))
+                .foregroundColor(.platinumInk)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            
+            Text(label)
+                .font(.system(size: 13, weight: .medium, design: .rounded))
+                .foregroundColor(.silverScript)
+                .lineLimit(2)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .fill(Color.ironSafe)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 12)
+                        .stroke(Color.titaniumEdge.opacity(0.3), lineWidth: 0.5)
+                )
+        )
     }
 }
 
@@ -912,10 +917,149 @@ private struct GuildManagerSheet: View {
             .navigationTitle(NSLocalizedString("guild.categories", comment: ""))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     Button(NSLocalizedString("common.done", comment: "")) { dismiss() }
                         .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .foregroundColor(.sovereignGold)
+                        .foregroundColor(.silverScript)
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        guildMaster.beginNewGuild()
+                    } label: {
+                        Image(systemName: "plus.circle.fill")
+                            .font(.system(size: 22))
+                            .foregroundColor(.sovereignGold)
+                    }
+                }
+            }
+            .sheet(isPresented: $guildMaster.isAddGuildSheetOpen) {
+                AddGuildSheet(guildMaster: guildMaster)
+                    .presentationDetents([.medium])
+                    .presentationDragIndicator(.visible)
+            }
+            .alert("Delete Category?", isPresented: Binding(
+                get: { guildMaster.guildToDelete != nil },
+                set: { if !$0 { guildMaster.guildToDelete = nil } }
+            )) {
+                Button("Cancel", role: .cancel) {
+                    guildMaster.guildToDelete = nil
+                }
+                Button("Delete", role: .destructive) {
+                    guildMaster.confirmDeleteGuild()
+                }
+            } message: {
+                Text("This category will be removed. Its transactions will appear as Uncategorized.")
+            }
+        }
+    }
+}
+
+// MARK: - Add Guild Sheet
+
+private struct AddGuildSheet: View {
+    @ObservedObject var guildMaster: GuildSettingsViewModel
+    @FocusState private var titleFocused: Bool
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        NavigationView {
+            ZStack {
+                Color.obsidianVault.ignoresSafeArea()
+                
+                ScrollView {
+                    VStack(spacing: 20) {
+                        Spacer().frame(height: 8)
+                        
+                        // Category name
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Category Name")
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                                .foregroundColor(.silverScript)
+                            
+                            TextField("e.g. Pets, Education, Travel", text: $guildMaster.guildDraft.guildTitle)
+                                .font(.system(size: 17, weight: .medium, design: .rounded))
+                                .foregroundColor(.platinumInk)
+                                .focused($titleFocused)
+                                .padding(14)
+                                .background(RoundedRectangle(cornerRadius: 12).fill(Color.ironSafe))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(titleFocused ? Color.sovereignGold : Color.titaniumEdge, lineWidth: 1)
+                                )
+                        }
+                        .padding(.horizontal, 20)
+                        
+                        // Icon picker
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Icon")
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                                .foregroundColor(.silverScript)
+                            
+                            LazyVGrid(
+                                columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 6),
+                                spacing: 10
+                            ) {
+                                ForEach(GuildDraft.availableIcons, id: \.self) { icon in
+                                    Button {
+                                        withAnimation(.easeInOut(duration: 0.15)) {
+                                            guildMaster.guildDraft.selectedIcon = icon
+                                        }
+                                    } label: {
+                                        ZStack {
+                                            RoundedRectangle(cornerRadius: 10)
+                                                .fill(
+                                                    guildMaster.guildDraft.selectedIcon == icon
+                                                        ? Color.sovereignGold
+                                                        : Color.steelLedger
+                                                )
+                                                .frame(width: 44, height: 44)
+                                            
+                                            Image(systemName: icon)
+                                                .font(.system(size: 18))
+                                                .foregroundColor(
+                                                    guildMaster.guildDraft.selectedIcon == icon
+                                                        ? .obsidianVault
+                                                        : .silverScript
+                                                )
+                                        }
+                                    }
+                                    .buttonStyle(.plain)
+                                }
+                            }
+                        }
+                        .padding(.horizontal, 20)
+                        
+                        Spacer().frame(height: 20)
+                    }
+                }
+                .scrollDismissesKeyboard(.interactively)
+            }
+            .navigationTitle("New Category")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button(NSLocalizedString("expense.cancel", comment: "")) {
+                        guildMaster.guildDraft.reset()
+                        guildMaster.isAddGuildSheetOpen = false
+                    }
+                    .foregroundColor(.silverScript)
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        guildMaster.sealGuild()
+                    } label: {
+                        Text(NSLocalizedString("common.save", comment: ""))
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(
+                                guildMaster.guildDraft.isValid ? .sovereignGold : .pewterNote
+                            )
+                    }
+                    .disabled(!guildMaster.guildDraft.isValid)
+                }
+            }
+            .onAppear {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    titleFocused = true
                 }
             }
         }
@@ -1012,6 +1156,16 @@ private struct GuildManagerRow: View {
             }
         }
         .padding(14)
+        .contentShape(Rectangle())
+        .contextMenu {
+            if !guild.isAncient {
+                Button(role: .destructive) {
+                    guildMaster.requestDeleteGuild(guild.id)
+                } label: {
+                    Label("Delete", systemImage: "trash")
+                }
+            }
+        }
         .background(
             RoundedRectangle(cornerRadius: 12)
                 .fill(Color.ironSafe)
@@ -1099,6 +1253,11 @@ private struct TitheManagerSheet: View {
                             .foregroundColor(.sovereignGold)
                     }
                 }
+            }
+            .sheet(isPresented: $guildMaster.isTitheEditorOpen) {
+                TitheEditorSheet(guildMaster: guildMaster)
+                    .presentationDetents([.medium])
+                    .presentationDragIndicator(.visible)
             }
         }
     }
@@ -1260,12 +1419,12 @@ private struct TitheEditorSheet: View {
                         // Category
                         VStack(alignment: .leading, spacing: 8) {
                             Text("Category")
-                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundColor(.silverScript)
                             
                             LazyVGrid(
-                                columns: [GridItem(.adaptive(minimum: 100), spacing: 8)],
-                                spacing: 8
+                                columns: [GridItem(.adaptive(minimum: 110), spacing: 10)],
+                                spacing: 10
                             ) {
                                 ForEach(guildMaster.availableGuilds) { guild in
                                     Button {
@@ -1273,18 +1432,18 @@ private struct TitheEditorSheet: View {
                                             guildMaster.titheDraft.guildID = guild.id
                                         }
                                     } label: {
-                                        HStack(spacing: 5) {
-                                            Image(systemName: guild.icon).font(.system(size: 12))
+                                        HStack(spacing: 6) {
+                                            Image(systemName: guild.icon).font(.system(size: 15))
                                             Text(guild.title)
-                                                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                                                 .lineLimit(1)
                                         }
                                         .foregroundColor(
                                             guildMaster.titheDraft.guildID == guild.id
                                                 ? .obsidianVault : .silverScript
                                         )
-                                        .padding(.horizontal, 10)
-                                        .padding(.vertical, 9)
+                                        .padding(.horizontal, 12)
+                                        .padding(.vertical, 11)
                                         .frame(maxWidth: .infinity)
                                         .background(
                                             RoundedRectangle(cornerRadius: 8)

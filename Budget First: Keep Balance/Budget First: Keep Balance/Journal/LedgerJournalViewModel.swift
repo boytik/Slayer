@@ -184,22 +184,25 @@ final class LedgerJournalViewModel: ObservableObject {
             
             // Flow kind filter
             if self.filterConfig.selectedFlowKinds.count < 3 {
+                let kinds = Array(self.filterConfig.selectedFlowKinds)
                 predicates.append(
-                    NSPredicate(format: "flowKind IN %@", Array(self.filterConfig.selectedFlowKinds))
+                    NSPredicate(format: "flowKind IN %@", argumentArray: [kinds])
                 )
             }
             
             // Guild filter
             if !self.filterConfig.selectedGuildIDs.isEmpty {
+                let guildIDs = Array(self.filterConfig.selectedGuildIDs)
                 predicates.append(
-                    NSPredicate(format: "guildID IN %@", self.filterConfig.selectedGuildIDs.map { $0 as CVarArg })
+                    NSPredicate(format: "guildID IN %@", argumentArray: [guildIDs])
                 )
             }
             
             // Payment channel filter
             if !self.filterConfig.selectedChannels.isEmpty {
+                let channels = Array(self.filterConfig.selectedChannels)
                 predicates.append(
-                    NSPredicate(format: "paymentChannel IN %@", Array(self.filterConfig.selectedChannels))
+                    NSPredicate(format: "paymentChannel IN %@", argumentArray: [channels])
                 )
             }
             
@@ -251,15 +254,8 @@ final class LedgerJournalViewModel: ObservableObject {
     
     // MARK: - Apply Filters
     
-    func applyFilters() {
-        isFilterSheetOpen = false
-        summonLedger()
-    }
-    
-    func resetFilters() {
-        filterConfig.resetToDefaults()
-        isFilterSheetOpen = false
-        summonLedger()
+    func applyFilters(from config: LedgerFilterConfig) {
+        filterConfig = config
     }
     
     // MARK: - Begin Edit
@@ -285,25 +281,30 @@ final class LedgerJournalViewModel: ObservableObject {
         viewContext.perform { [weak self] in
             guard let self = self else { return }
             
-            let request = NSFetchRequest<NSManagedObject>(entityName: "CoinFlow")
-            request.predicate = NSPredicate(format: "flowID == %@", draft.flowID as CVarArg)
-            request.fetchLimit = 1
-            
-            guard let flow = try? self.viewContext.fetch(request).first else { return }
-            
-            flow.setValue(newAmount as NSDecimalNumber,  forKey: "treasure")
-            flow.setValue(draft.guildID,                 forKey: "guildID")
-            flow.setValue(draft.scrollMemo.isEmpty ? nil : draft.scrollMemo,
-                                                        forKey: "scrollMemo")
-            flow.setValue(draft.ledgerDate,              forKey: "ledgerDate")
-            flow.setValue(Date(),                        forKey: "revisedAt")
-            
-            try? self.viewContext.save()
-            
-            DispatchQueue.main.async {
-                self.editDraft = nil
-                self.isEditSheetOpen = false
-                self.summonLedger()
+            do {
+                let request = NSFetchRequest<NSManagedObject>(entityName: "CoinFlow")
+                request.predicate = NSPredicate(format: "flowID == %@", draft.flowID as CVarArg)
+                request.fetchLimit = 1
+                
+                guard let flow = try self.viewContext.fetch(request).first else { return }
+                
+                flow.setValue(newAmount as NSDecimalNumber,  forKey: "treasure")
+                flow.setValue(draft.guildID,                 forKey: "guildID")
+                flow.setValue(draft.scrollMemo.isEmpty ? nil : draft.scrollMemo,
+                                                            forKey: "scrollMemo")
+                flow.setValue(draft.ledgerDate,              forKey: "ledgerDate")
+                flow.setValue(Date(),                        forKey: "revisedAt")
+                
+                try self.viewContext.save()
+                
+                DispatchQueue.main.async {
+                    VaultHaptics.success()
+                    self.editDraft = nil
+                    self.isEditSheetOpen = false
+                    self.summonLedger()
+                }
+            } catch {
+                ErrorReporter.shared.report(error, context: "sealEdit")
             }
         }
     }
@@ -311,6 +312,8 @@ final class LedgerJournalViewModel: ObservableObject {
     // MARK: - Soft Delete (Banish)
     
     func banishEntry(flowID: UUID) {
+        VaultHaptics.warning()
+        
         viewContext.perform { [weak self] in
             guard let self = self else { return }
             
@@ -318,19 +321,23 @@ final class LedgerJournalViewModel: ObservableObject {
             request.predicate = NSPredicate(format: "flowID == %@", flowID as CVarArg)
             request.fetchLimit = 1
             
-            guard let flow = try? self.viewContext.fetch(request).first else { return }
-            
-            let now = Date()
-            flow.setValue(true, forKey: "isBanished")
-            flow.setValue(now,  forKey: "banishedAt")
-            flow.setValue(now,  forKey: "revisedAt")
-            
-            try? self.viewContext.save()
-            
-            DispatchQueue.main.async {
-                self.undoBanishStack.append(BanishedFlowRecord(flowID: flowID, banishedAt: now))
-                self.startUndoCountdown()
-                self.summonLedger()
+            do {
+                guard let flow = try self.viewContext.fetch(request).first else { return }
+                
+                let now = Date()
+                flow.setValue(true, forKey: "isBanished")
+                flow.setValue(now,  forKey: "banishedAt")
+                flow.setValue(now,  forKey: "revisedAt")
+                
+                try self.viewContext.save()
+                
+                DispatchQueue.main.async {
+                    self.undoBanishStack.append(BanishedFlowRecord(flowID: flowID, banishedAt: now))
+                    self.startUndoCountdown()
+                    self.summonLedger()
+                }
+            } catch {
+                ErrorReporter.shared.report(error, context: "banishEntry")
             }
         }
     }
@@ -345,21 +352,26 @@ final class LedgerJournalViewModel: ObservableObject {
         viewContext.perform { [weak self] in
             guard let self = self else { return }
             
-            let request = NSFetchRequest<NSManagedObject>(entityName: "CoinFlow")
-            request.predicate = NSPredicate(format: "flowID == %@", lastBanished.flowID as CVarArg)
-            request.fetchLimit = 1
-            
-            guard let flow = try? self.viewContext.fetch(request).first else { return }
-            
-            flow.setValue(false,  forKey: "isBanished")
-            flow.setValue(nil,    forKey: "banishedAt")
-            flow.setValue(Date(), forKey: "revisedAt")
-            
-            try? self.viewContext.save()
-            
-            DispatchQueue.main.async {
-                self.showUndoBanner = false
-                self.summonLedger()
+            do {
+                let request = NSFetchRequest<NSManagedObject>(entityName: "CoinFlow")
+                request.predicate = NSPredicate(format: "flowID == %@", lastBanished.flowID as CVarArg)
+                request.fetchLimit = 1
+                
+                guard let flow = try self.viewContext.fetch(request).first else { return }
+                
+                flow.setValue(false,  forKey: "isBanished")
+                flow.setValue(nil,    forKey: "banishedAt")
+                flow.setValue(Date(), forKey: "revisedAt")
+                
+                try self.viewContext.save()
+                
+                DispatchQueue.main.async {
+                    VaultHaptics.success()
+                    self.showUndoBanner = false
+                    self.summonLedger()
+                }
+            } catch {
+                ErrorReporter.shared.report(error, context: "undoLastBanish")
             }
         }
     }
@@ -448,7 +460,8 @@ extension LedgerJournalViewModel {
     
     private func fetchCurrencyRune() -> String {
         guard let epoch = fetchReigningEpoch() else { return "USD" }
-        return epoch.value(forKey: "currencyRune") as? String ?? "USD"
+        let raw = epoch.value(forKey: "currencyRune") as? String ?? "USD"
+        return raw == "RUB" ? "USD" : raw
     }
     
     private func mapToLedgerEntry(_ flow: NSManagedObject) -> LedgerEntry {

@@ -63,6 +63,11 @@ struct TreasureDashboardView: View {
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
         }
+        .sheet(isPresented: $keeper.isIncomeSheetOpen) {
+            IncomeEntrySheet(keeper: keeper)
+                .presentationDetents([.medium, .large])
+                .presentationDragIndicator(.visible)
+        }
         .onAppear {
             keeper.summonVaultData()
         }
@@ -183,13 +188,13 @@ private struct GuardianBadgeCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
                     Text(snapshot.guardianRank.displayTitle)
-                        .font(.system(size: 16, weight: .bold, design: .rounded))
+                        .font(.system(size: 18, weight: .bold, design: .rounded))
                         .foregroundColor(.platinumInk)
                     
                     Spacer()
                     
                     Text("\(snapshot.totalXP) XP")
-                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .font(.system(size: 15, weight: .semibold, design: .rounded))
                         .foregroundColor(.sovereignGold)
                 }
                 
@@ -214,7 +219,7 @@ private struct GuardianBadgeCard: View {
                 
                 if let next = snapshot.guardianRank.nextRank {
                     Text("Next: \(next.displayTitle) at \(next.xpThreshold) XP")
-                        .font(.system(size: 11, weight: .regular, design: .rounded))
+                        .font(.system(size: 13, weight: .regular, design: .rounded))
                         .foregroundColor(.pewterNote)
                 }
             }
@@ -238,13 +243,13 @@ private struct DiagnosticBanner: View {
                     .foregroundColor(.sovereignGold)
                 
                 Text(NSLocalizedString("vault.diagnostic", comment: ""))
-                    .font(.system(size: 14, weight: .bold, design: .rounded))
+                    .font(.system(size: 16, weight: .bold, design: .rounded))
                     .foregroundColor(.sovereignGold)
                 
                 Spacer()
                 
                 Text(String(format: NSLocalizedString("vault.dayOf7", comment: ""), day))
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
                     .foregroundColor(.platinumInk)
             }
             
@@ -301,7 +306,7 @@ private struct BalanceFortressCard: View {
         VStack(spacing: 14) {
             HStack {
                 Text(NSLocalizedString("vault.balance", comment: ""))
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(.silverScript)
                 Spacer()
                 
@@ -309,7 +314,7 @@ private struct BalanceFortressCard: View {
                     format: NSLocalizedString("vault.daysLeft", comment: ""),
                     snapshot.forecast.daysRemaining
                 ))
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
                 .foregroundColor(.pewterNote)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 4)
@@ -322,7 +327,7 @@ private struct BalanceFortressCard: View {
                     snapshot.remainingBalance,
                     currency: snapshot.currencyRune
                 ))
-                .font(.system(size: 38, weight: .bold, design: .rounded))
+                .font(.system(size: 40, weight: .bold, design: .rounded))
                 .foregroundColor(
                     snapshot.remainingBalance >= 0
                         ? .platinumInk
@@ -334,12 +339,13 @@ private struct BalanceFortressCard: View {
                 Spacer()
             }
             
-            // Income vs Spent bar
+            // Income vs Spent bar (total available = incomeBounty + totalIncome)
             VStack(spacing: 6) {
                 GeometryReader { geo in
-                    let spentFraction = snapshot.incomeBounty > 0
+                    let totalAvailable = snapshot.incomeBounty + snapshot.totalIncome
+                    let spentFraction = totalAvailable > 0
                         ? CGFloat((snapshot.totalSpent as NSDecimalNumber).doubleValue
-                                  / (snapshot.incomeBounty as NSDecimalNumber).doubleValue)
+                                  / (totalAvailable as NSDecimalNumber).doubleValue)
                         : 0
                     
                     ZStack(alignment: .leading) {
@@ -363,14 +369,22 @@ private struct BalanceFortressCard: View {
                 
                 HStack {
                     Text("Spent: \(keeper.formatTreasure(snapshot.totalSpent, currency: snapshot.currencyRune))")
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                        .font(.system(size: 14, weight: .medium, design: .rounded))
                         .foregroundColor(.silverScript)
                     
                     Spacer()
                     
-                    Text("of \(keeper.formatTreasure(snapshot.incomeBounty, currency: snapshot.currencyRune))")
-                        .font(.system(size: 12, weight: .medium, design: .rounded))
+                    Text("of \(keeper.formatTreasure(snapshot.incomeBounty + snapshot.totalIncome, currency: snapshot.currencyRune))")
+                        .font(.system(size: 14, weight: .medium, design: .rounded))
                         .foregroundColor(.pewterNote)
+                }
+                if snapshot.totalIncome > 0 {
+                    HStack {
+                        Text("+\(keeper.formatTreasure(snapshot.totalIncome, currency: snapshot.currencyRune)) from extra income")
+                            .font(.system(size: 13, weight: .medium, design: .rounded))
+                            .foregroundColor(.emeraldProfit)
+                        Spacer()
+                    }
                 }
             }
         }
@@ -410,11 +424,11 @@ private struct ForecastOracleCard: View {
     var body: some View {
         VStack(spacing: 14) {
             HStack {
-                Image(systemName: "crystal.ball")
+                Image(systemName: "chart.line.uptrend.xyaxis")
                     .foregroundColor(.sovereignGold)
                 
                 Text(NSLocalizedString("vault.forecast", comment: ""))
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
                 
                 Spacer()
@@ -430,7 +444,7 @@ private struct ForecastOracleCard: View {
             
             // Forecast value
             Text(keeper.formatTreasure(scenarioBalance, currency: snapshot.currencyRune))
-                .font(.system(size: 30, weight: .bold, design: .rounded))
+                .font(.system(size: 32, weight: .bold, design: .rounded))
                 .foregroundColor(scenarioColor)
                 .animation(.easeInOut(duration: 0.3), value: selectedScenario)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -448,7 +462,7 @@ private struct ForecastOracleCard: View {
                         format: NSLocalizedString("vault.zeroDate", comment: ""),
                         formatter.string(from: zeroDate)
                     ))
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: 14, weight: .medium, design: .rounded))
                     .foregroundColor(.amberAlert)
                     
                     Spacer()
@@ -471,7 +485,7 @@ private struct ForecastOracleCard: View {
                                 .offset(y: 6)
                             
                             Text(line)
-                                .font(.system(size: 13, weight: .regular, design: .rounded))
+                                .font(.system(size: 14, weight: .regular, design: .rounded))
                                 .foregroundColor(.silverScript)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -493,8 +507,7 @@ private struct DailyLimitGauge: View {
     @State private var gaugeProgress: CGFloat = 0
     
     private var todaySpent: Decimal {
-        // simplified — actual impl would query today's flows
-        snapshot.forecast.dailyBurnRate
+        snapshot.todaySpent
     }
     
     private var limitFraction: CGFloat {
@@ -527,21 +540,21 @@ private struct DailyLimitGauge: View {
                     .rotationEffect(.degrees(-90))
                 
                 Text("\(Int(min(limitFraction, 1.0) * 100))%")
-                    .font(.system(size: 13, weight: .bold, design: .rounded))
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
             }
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(NSLocalizedString("vault.dailyLimit", comment: ""))
-                    .font(.system(size: 13, weight: .medium, design: .rounded))
+                    .font(.system(size: 15, weight: .medium, design: .rounded))
                     .foregroundColor(.silverScript)
                 
                 Text(keeper.formatTreasure(snapshot.dailyLimit, currency: snapshot.currencyRune))
-                    .font(.system(size: 22, weight: .bold, design: .rounded))
+                    .font(.system(size: 24, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
                 
                 Text("per day to stay on track")
-                    .font(.system(size: 12, weight: .regular, design: .rounded))
+                    .font(.system(size: 14, weight: .regular, design: .rounded))
                     .foregroundColor(.pewterNote)
             }
             
@@ -570,7 +583,7 @@ private struct RiskGuildSection: View {
                     .foregroundColor(.amberAlert)
                 
                 Text(NSLocalizedString("vault.riskCategories", comment: ""))
-                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .font(.system(size: 17, weight: .bold, design: .rounded))
                     .foregroundColor(.platinumInk)
                 
                 Spacer()
@@ -618,11 +631,11 @@ private struct RiskGuildRow: View {
                 
                 VStack(alignment: .leading, spacing: 2) {
                     Text(guild.guildTitle)
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
+                        .font(.system(size: 16, weight: .semibold, design: .rounded))
                         .foregroundColor(.platinumInk)
                     
                     Text(guild.reason)
-                        .font(.system(size: 11, weight: .regular, design: .rounded))
+                        .font(.system(size: 13, weight: .regular, design: .rounded))
                         .foregroundColor(.pewterNote)
                         .lineLimit(1)
                 }
@@ -631,7 +644,7 @@ private struct RiskGuildRow: View {
                 
                 // Risk badge
                 Text(guild.riskTier.displayLabel)
-                    .font(.system(size: 11, weight: .bold, design: .rounded))
+                    .font(.system(size: 13, weight: .bold, design: .rounded))
                     .foregroundColor(guild.riskTier.accentColor)
                     .padding(.horizontal, 8)
                     .padding(.vertical, 4)
@@ -685,11 +698,11 @@ private struct StreakFlameCard: View {
             
             VStack(alignment: .leading, spacing: 2) {
                 Text(String(format: NSLocalizedString("vault.streak", comment: ""), streak))
-                    .font(.system(size: 16, weight: .bold, design: .rounded))
+                    .font(.system(size: 18, weight: .bold, design: .rounded))
                     .foregroundColor(.sovereignGold)
                 
                 Text("Keep logging daily to grow your streak!")
-                    .font(.system(size: 12, weight: .regular, design: .rounded))
+                    .font(.system(size: 14, weight: .regular, design: .rounded))
                     .foregroundColor(.pewterNote)
             }
             
@@ -765,7 +778,7 @@ private struct CoinFlowEntrySheet: View {
                         // Amount input
                         VStack(alignment: .leading, spacing: 8) {
                             Text(NSLocalizedString("expense.amount", comment: ""))
-                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundColor(.silverScript)
                             
                             HStack {
@@ -797,7 +810,7 @@ private struct CoinFlowEntrySheet: View {
                         // Guild picker
                         VStack(alignment: .leading, spacing: 8) {
                             Text(NSLocalizedString("expense.category", comment: ""))
-                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundColor(.silverScript)
                                 .padding(.horizontal, 20)
                             
@@ -814,11 +827,11 @@ private struct CoinFlowEntrySheet: View {
                         // Note
                         VStack(alignment: .leading, spacing: 8) {
                             Text(NSLocalizedString("expense.note", comment: ""))
-                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .font(.system(size: 15, weight: .semibold, design: .rounded))
                                 .foregroundColor(.silverScript)
                             
                             TextField("Coffee, groceries…", text: $keeper.expenseDraft.scrollMemo)
-                                .font(.system(size: 15, weight: .regular, design: .rounded))
+                                .font(.system(size: 16, weight: .regular, design: .rounded))
                                 .foregroundColor(.platinumInk)
                                 .padding(14)
                                 .background(
@@ -876,6 +889,130 @@ private struct CoinFlowEntrySheet: View {
                             )
                     }
                     .disabled(!keeper.expenseDraft.isValid)
+                }
+            }
+            .onAppear {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+                    isAmountFocused = true
+                }
+            }
+        }
+    }
+}
+
+// MARK: - Income Entry Sheet (2.2 Add Income Flow)
+
+private struct IncomeEntrySheet: View {
+    @ObservedObject var keeper: TreasureDashboardViewModel
+    @FocusState private var isAmountFocused: Bool
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        NavigationView {
+            ZStack {
+                Color.obsidianVault.ignoresSafeArea()
+                
+                ScrollView {
+                    VStack(spacing: 20) {
+                        Spacer().frame(height: 8)
+                        
+                        // Amount input
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(NSLocalizedString("income.amount", comment: "Amount"))
+                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .foregroundColor(.silverScript)
+                            
+                            HStack {
+                                Image(systemName: "arrow.down.circle")
+                                    .foregroundColor(.emeraldProfit)
+                                    .font(.system(size: 20))
+                                
+                                TextField("0", text: $keeper.incomeDraft.amountText)
+                                    .keyboardType(.decimalPad)
+                                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                                    .foregroundColor(.platinumInk)
+                                    .focused($isAmountFocused)
+                            }
+                            .padding(14)
+                            .background(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .fill(Color.ironSafe)
+                            )
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 12)
+                                    .stroke(
+                                        isAmountFocused ? Color.emeraldProfit : Color.titaniumEdge,
+                                        lineWidth: 1
+                                    )
+                            )
+                        }
+                        .padding(.horizontal, 20)
+                        
+                        // Note
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(NSLocalizedString("income.note", comment: "Note (bonus, gift, refund…)"))
+                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .foregroundColor(.silverScript)
+                            
+                            TextField("Bonus, gift, refund…", text: $keeper.incomeDraft.scrollMemo)
+                                .font(.system(size: 15, weight: .regular, design: .rounded))
+                                .foregroundColor(.platinumInk)
+                                .padding(14)
+                                .background(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(Color.ironSafe)
+                                )
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .stroke(Color.titaniumEdge, lineWidth: 1)
+                                )
+                        }
+                        .padding(.horizontal, 20)
+                        
+                        // Date picker
+                        DatePicker(
+                            "Date",
+                            selection: $keeper.incomeDraft.ledgerDate,
+                            displayedComponents: [.date, .hourAndMinute]
+                        )
+                        .tint(.sovereignGold)
+                        .font(.system(size: 14, weight: .medium, design: .rounded))
+                        .foregroundColor(.platinumInk)
+                        .padding(14)
+                        .background(
+                            RoundedRectangle(cornerRadius: 12)
+                                .fill(Color.ironSafe)
+                        )
+                        .padding(.horizontal, 20)
+                        
+                        Spacer().frame(height: 20)
+                    }
+                }
+                .scrollDismissesKeyboard(.interactively)
+            }
+            .navigationTitle(NSLocalizedString("income.title", comment: "Add Income"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button(NSLocalizedString("expense.cancel", comment: "")) {
+                        dismiss()
+                    }
+                    .foregroundColor(.silverScript)
+                }
+                
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        keeper.sealIncome()
+                    } label: {
+                        Text(NSLocalizedString("expense.save", comment: ""))
+                            .font(.system(size: 15, weight: .bold, design: .rounded))
+                            .foregroundColor(
+                                keeper.incomeDraft.isValid
+                                    ? .emeraldProfit
+                                    : .pewterNote
+                            )
+                    }
+                    .disabled(!keeper.incomeDraft.isValid)
                 }
             }
             .onAppear {
@@ -990,7 +1127,7 @@ private struct VaultEmptyState: View {
                 .foregroundStyle(LinearGradient.treasureSheen)
             
             Text(NSLocalizedString("vault.emptyState", comment: ""))
-                .font(.system(size: 16, weight: .medium, design: .rounded))
+                .font(.system(size: 18, weight: .medium, design: .rounded))
                 .foregroundColor(.silverScript)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
@@ -1013,7 +1150,7 @@ private struct VaultErrorState: View {
                 .foregroundColor(.rubyDebt)
             
             Text(message)
-                .font(.system(size: 15, weight: .medium, design: .rounded))
+                .font(.system(size: 17, weight: .medium, design: .rounded))
                 .foregroundColor(.silverScript)
                 .multilineTextAlignment(.center)
             

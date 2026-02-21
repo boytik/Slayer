@@ -7,6 +7,7 @@
 //  iOS 16+ compatible, works well through iOS 26.
 //
 
+import CoreData
 import SwiftUI
 
 // MARK: - Active Realm (Tab Selection)

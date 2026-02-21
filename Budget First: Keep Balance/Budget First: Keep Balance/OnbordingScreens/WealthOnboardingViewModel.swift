@@ -80,7 +80,7 @@ struct GuildBlueprint: Identifiable, Hashable {
         GuildBlueprint(title: "Health",          icon: "heart.fill",          defaultShare: 0.07),
         GuildBlueprint(title: "Entertainment",   icon: "gamecontroller.fill", defaultShare: 0.10),
         GuildBlueprint(title: "Shopping",        icon: "bag.fill",            defaultShare: 0.10),
-        GuildBlueprint(title: "Family",          icon: "figure.2.and.child",  defaultShare: 0.07),
+        GuildBlueprint(title: "Family",          icon: "person.2.fill",       defaultShare: 0.07),
         GuildBlueprint(title: "Other",           icon: "ellipsis.circle.fill",defaultShare: 0.03),
     ]
 }
@@ -233,13 +233,14 @@ final class WealthOnboardingViewModel: ObservableObject {
     // MARK: - Seal the Vault (Persist to Core Data)
     
     func sealInitialVault(context: NSManagedObjectContext, completion: @escaping () -> Void) {
-        guard let bounty = parsedBounty else { return }
+        let bounty = parsedBounty ?? Decimal(1000)
         
         context.perform { [weak self] in
             guard let self = self else { return }
             
             let now = Date()
-            let currencyCode = Locale.current.currency?.identifier ?? "USD"
+            let localeCurrency = Locale.current.currency?.identifier ?? "USD"
+            let currencyCode = localeCurrency == "RUB" ? "USD" : localeCurrency
             
             // 1) Create TreasureEpoch (Period)
             let epoch = NSEntityDescription.insertNewObject(
@@ -301,6 +302,9 @@ final class WealthOnboardingViewModel: ObservableObject {
                 #if DEBUG
                 print("⚠️ Vault seal failed during onboarding: \(error)")
                 #endif
+                DispatchQueue.main.async {
+                    completion()
+                }
             }
         }
     }

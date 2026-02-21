@@ -7,6 +7,7 @@
 //  Every entity uses financial-gamified naming.
 //
 
+import Combine
 import CoreData
 import SwiftUI
 
@@ -22,8 +23,17 @@ final class GoldVaultContainer: ObservableObject {
         let model = GoldVaultContainer.forgeVaultSchema()
         persistentVault = NSPersistentContainer(name: "BudgetFirstVault", managedObjectModel: model)
         
+        // 🔒 1.2 Security: Encrypt store when device is locked
+        if let storeDesc = persistentVault.persistentStoreDescriptions.first {
+            storeDesc.setOption(
+                FileProtectionType.complete as NSObject,
+                forKey: NSPersistentStoreFileProtectionKey
+            )
+        }
+        
         persistentVault.loadPersistentStores { storeDescription, error in
             if let error = error as NSError? {
+                ErrorReporter.shared.report(error, context: "loadPersistentStores", showToast: false)
                 #if DEBUG
                 fatalError("⚠️ Vault breach: \(error), \(error.userInfo)")
                 #endif
@@ -44,16 +54,14 @@ final class GoldVaultContainer: ObservableObject {
         persistentVault.newBackgroundContext()
     }
     
-    /// Save with safety check
+    /// Save with safety check and error reporting
     func sealVault() {
         let context = mainLedger
         guard context.hasChanges else { return }
         do {
             try context.save()
         } catch {
-            #if DEBUG
-            print("⚠️ Vault seal failed: \(error.localizedDescription)")
-            #endif
+            ErrorReporter.shared.report(error, context: "sealVault")
         }
     }
 }
